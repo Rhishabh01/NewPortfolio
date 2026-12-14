@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#111613">
-  <meta name="description" content="Portfolio of Rhishabh, a Computer Science and Engineering student interested in software development, game development, cybersecurity, and 3D modeling.">
-  <title>Rhishabh | Portfolio</title>
+  <meta name="description" content="Portfolio of P.R Rhishabh, a Computer Science and Engineering student interested in software development, game development, cybersecurity, and 3D modeling.">
+  <title>P.R Rhishabh | Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap">
@@ -251,7 +251,7 @@
        <img src="images/vigilantlink.jpg" alt="VigilantLink preview"> */
     .project-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
     .project-thumb-image { display: grid; place-items: center; overflow: hidden; }
-    .project-thumb-image img { width: 100%; height: 100%; object-fit: contain; }
+    .project-thumb-image img { width: 100%; height: 100%; object-fit:contain; }
     .drone-rush-preview { background: #111613; }
     .reference-preview { background: #171e1a; }
     .project-note a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
@@ -865,6 +865,62 @@ body.certificate-viewer-open {
         max-height: 65vh;
     }
 }
+/* Fortnite-inspired skill badges */
+.skill {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 14px;
+
+    color: #b3c0b8;
+    background: transparent;
+    border: none !important;
+    border-radius: 0;
+
+    font-family: var(--fn-display);
+    font-style: italic;
+    font-size: .88rem;
+    letter-spacing: .035em;
+    text-transform: uppercase;
+}
+
+/* Angled background plate */
+.skill::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    transform: skewX(-10deg);
+
+    background: linear-gradient(
+        180deg,
+        #26332d,
+        #1d2622
+    );
+
+    border: 1px solid rgba(77, 176, 143, .55);
+    box-shadow: 3px 3px 0 #060a08;
+
+    transition: .16s ease;
+}
+
+/* Hover effect */
+.skill:hover {
+    color: #e6ece8;
+}
+
+.skill:hover::before {
+    background: #263b32;
+    border-color: #6cc7a8;
+    transform: skewX(-10deg) translate(-2px, -2px);
+    box-shadow: 5px 5px 0 #060a08;
+}
+/* Hide the email address beside the copy button */
+.email-text {
+    display: none !important;
+}
   </style>
 </head>
 <body>
@@ -928,7 +984,8 @@ body.certificate-viewer-open {
         <div class="project-grid" id="projectGrid">
           <article class="project-card is-link" data-category="software">
             <!-- Add your own preview image inside this blank 16:9 area. -->
-            <div class="project-thumb" aria-label="VigilantLink project image placeholder"></div>
+            <div class="project-thumb">
+            <img src="images/vigilantlink.png" alt="VigilantLink phishing detection project"></div>
             <div class="project-info">
               <div class="project-title-row"><h3><a class="card-link" href="https://github.com/Rhishabh01/VigilantLink" target="_blank" rel="noopener noreferrer">VigilantLink<span class="sr-only"> (opens the GitHub repository in a new tab)</span></a></h3><span class="project-state">Reworking</span></div>
               <p>A browser extension designed to help identify suspicious links while browsing. It provides hover-based link previews and layered URL analysis with a privacy-conscious detection workflow.</p>
@@ -980,11 +1037,7 @@ body.certificate-viewer-open {
             <p class="about-lead">I’m a Computer Science and Engineering student at Methodist College of Engineering and Technology in Hyderabad, graduating in July 2027. I enjoy taking ideas from an initial concept through implementation, testing, and refinement.</p>
             <p>My work spans browser-based security tools, Android threat analysis, Unity game development, and 3D character creation in Blender. I’m especially interested in projects where thoughtful engineering meets a clear and practical user experience.</p>
             <p>I also explore digital forensics, including how image and video authenticity systems perform under changes such as compression, noise, and resizing. I value hands-on experimentation, maintainable implementation, and steady iteration.</p>
-            <div class="about-focus" aria-label="Areas of focus">
-              <div class="about-focus-item"><strong>Software & security</strong><span>Browser tools, Android analysis</span></div>
-              <div class="about-focus-item"><strong>Games & interaction</strong><span>Unity, gameplay and UI</span></div>
-              <div class="about-focus-item"><strong>3D creation</strong><span>Modeling, materials and rigging</span></div>
-            </div>
+            
           </div>
         </div>
         <div class="skill-groups">
@@ -1093,7 +1146,7 @@ body.certificate-viewer-open {
           <div class="contact-actions">
             <a class="btn btn-primary" id="emailLink" href="mailto:your.email@example.com">Send email ↗</a>
             <button class="btn btn-secondary" id="copyEmail" type="button">Copy email</button>
-            <span class="email-text" id="emailDisplay">your.email@example.com</span>
+            <span class="email-text" id="emailDisplay">rhishabh89@gmail.com</span>
           </div>
         </div>
       </div>
@@ -1101,7 +1154,7 @@ body.certificate-viewer-open {
   </main>
 
   <footer class="wrap">
-    <span>© <span id="year"></span> Rhishabh</span>
+    <span>© <span id="year"></span> P.R Rhishabh</span>
     <span>Hyderabad, India</span>
   </footer>
 
