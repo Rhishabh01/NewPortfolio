@@ -22,7 +22,7 @@
       --line-strong: rgba(77, 176, 143, .38);
       --accent: #4db08f;
       --accent-dark: #0c1f17;
-      --max: 1160px;
+      --max: 1700px;
     }
 
     * { box-sizing: border-box; }
@@ -42,7 +42,7 @@
     button:focus-visible, a:focus-visible { outline: 2px solid #8fd9bd; outline-offset: 3px; filter: brightness(1.12); }
     ::selection { color: var(--accent-dark); background: var(--accent); }
 
-    .wrap { width: min(var(--max), calc(100% - 52px)); margin-inline: auto; }
+    .wrap { width: min(var(--max), calc(100% - 100px)); margin-inline: auto; }
     .progress { position: fixed; z-index: 100; inset: 0 auto auto 0; width: 0; height: 2px; background: var(--accent); }
 
     /* Header */
@@ -127,7 +127,7 @@
     .hero-layout { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(340px, .92fr); align-items: center; gap: 42px; }
     .hero-copy { min-width: 0; }
     .hero h1 {
-      margin: 0 0 13px;
+      margin: 0 0 10px;
       font-size: clamp(3.3rem, 7.4vw, 6.25rem);
       line-height: 1;
       letter-spacing: -.075em;
@@ -201,7 +201,7 @@
     .section-heading { margin: 0 0 30px; font-size: clamp(1.8rem, 3.4vw, 2.5rem); line-height: 1.15; letter-spacing: -.05em; font-weight: 720; }
 
     /* Work */
-    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; }
+    .filters { display: flex; flex-wrap: wrap; gap: 2px; margin: 0 0 22px; }
     .filter {
       position: relative;
       min-height: 36px;
@@ -683,7 +683,7 @@
       bottom: 0;
       left: 50%;
       z-index: -1;
-      width: calc(var(--max) + 52px);
+      width: calc(100% - 32px);
       transform: translateX(-50%);
       pointer-events: none;
       border-inline: 1px solid rgba(77, 176, 143, .14);
@@ -693,6 +693,178 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
     }
+
+
+    /* ===== Final layout tuning =====
+       A centered content frame leaves deliberate breathing room at wide viewports. */
+    .wrap {
+      width: min(var(--max), calc(120% ));
+      margin-inline: auto;
+    }
+
+    /* Keep project previews and cards compact without changing the two-column layout. */
+    .project-grid {
+      width: min(100%, 2000px);
+      margin-inline: auto;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 25px;
+    }
+    .project-info { padding: 18px 19px 20px; }
+    .project-title-row h3 { font-size: 1.48rem; }
+    .project-info p { font-size: .84rem; line-height: 1.68; }
+    .project-grid .tags { gap: 6px; margin-bottom: 15px; }
+    .project-grid .tag { padding: 4px 12px; font-size: .66rem; }
+
+    /* Let the certificate fill the complete reverse face of its flip card. */
+    .experience-back { padding: 0; }
+    .certificate-media {
+      position: absolute;
+      inset: 0;
+      display: block;
+      min-height: 0;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      border: 0;
+      background: #111613;
+    }
+    .certificate-image {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    object-position: center;
+    background: #111613;
+}
+    .certificate-fallback {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-content: center;
+      max-width: none;
+      margin: 0;
+      padding: 24px;
+      background: #111613;
+    }
+    .certificate-fallback[hidden] { display: none !important; }
+    .certificate-back-heading,
+    .certificate-back-foot {
+      position: absolute;
+      z-index: 2;
+      left: 16px;
+      right: 16px;
+      padding: 7px 11px;
+      background: rgba(17, 22, 19, .82);
+      border: 1px solid rgba(77, 176, 143, .6);
+      text-shadow: 1px 1px 0 #060a08;
+    }
+    .certificate-back-heading { top: 14px; }
+    .certificate-back-foot { bottom: 12px; margin: 0; text-align: center; }
+
+    @media (max-width: 900px) {
+      .wrap { width: min(var(--max), calc(100% - 72px)); }
+      .project-grid { width: min(100%, 760px); }
+    }
+    @media (max-width: 780px) {
+      .wrap { width: min(var(--max), calc(100% - 36px)); }
+      .project-grid { width: 100%; grid-template-columns: 1fr; gap: 20px; }
+      .project-info { padding: 19px; }
+    }
+    @media (max-width: 480px) {
+      .wrap { width: calc(100% - 30px); }
+    }
+
+    /* Certificate popup overlay */
+body.certificate-viewer-open {
+    overflow: hidden;
+}
+
+.certificate-viewer {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(5, 10, 7, 0.78);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity .2s ease, visibility .2s ease;
+}
+
+.certificate-viewer.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+/* The actual popup card */
+.certificate-viewer-content {
+    position: relative;
+    width: min(720px, calc(100vw - 40px));
+    max-height: 85vh;
+    padding: 55px 18px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #1d2622;
+    border: 2px solid #4db08f;
+    box-shadow: 8px 8px 0 #1b3a2f,
+                0 20px 60px rgba(0,0,0,.5);
+}
+
+/* Keep the entire certificate visible */
+.certificate-viewer-image {
+    display: block;
+    max-width: 100%;
+    max-height: 68vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    background: #111613;
+}
+
+/* Close button */
+.certificate-viewer-close {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    color: white;
+    background: #1d2622;
+    border: 2px solid #4db08f;
+    cursor: pointer;
+    font-size: 26px;
+    z-index: 5;
+}
+
+.certificate-viewer-close:hover {
+    background: #2dc298;
+    color: #111613;
+}
+
+@media (max-width: 600px) {
+    .certificate-viewer-content {
+        width: calc(100vw - 32px);
+        max-height: 80vh;
+        padding: 52px 10px 10px;
+    }
+
+    .certificate-viewer-image {
+        max-height: 65vh;
+    }
+}
   </style>
 </head>
 <body>
@@ -882,7 +1054,30 @@
         </div>
       </div>
     </section>
+    <div class="certificate-viewer"
+     id="certificateViewer"
+     role="dialog"
+     aria-modal="true"
+     aria-label="Certificate preview"
+     aria-hidden="true">
 
+    <div class="certificate-viewer-content">
+
+        <button
+            class="certificate-viewer-close"
+            id="certificateViewerClose"
+            aria-label="Close certificate"
+            type="button">
+            &times;
+        </button>
+
+        <img
+            class="certificate-viewer-image"
+            id="certificateViewerImage"
+            alt="Certificate preview">
+
+    </div>
+</div>
     <section class="section" id="contact">
       <div class="wrap">
         <div class="contact-panel">
@@ -914,6 +1109,86 @@
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script>
+    const viewer = document.getElementById("certificateViewer");
+const viewerImage = document.getElementById("certificateViewerImage");
+const closeButton = document.getElementById("certificateViewerClose");
+
+let previousFocus = null;
+
+// Open certificate popup
+function openCertificate(image) {
+    if (!image || image.hidden || !image.naturalWidth) return;
+
+    previousFocus = document.activeElement;
+
+    viewerImage.src = image.currentSrc || image.src;
+    viewerImage.alt = image.alt || "Certificate";
+
+    viewer.classList.add("is-open");
+    viewer.setAttribute("aria-hidden", "false");
+
+    document.body.classList.add("certificate-viewer-open");
+
+    closeButton.focus();
+}
+
+// Close certificate popup
+function closeCertificate() {
+    if (!viewer.classList.contains("is-open")) return;
+
+    viewer.classList.remove("is-open");
+    viewer.setAttribute("aria-hidden", "true");
+
+    document.body.classList.remove("certificate-viewer-open");
+
+    viewerImage.removeAttribute("src");
+
+    if (previousFocus) {
+        previousFocus.focus();
+    }
+}
+
+// Open when clicking the flipped certificate
+document.querySelectorAll(".certificate-media").forEach(media => {
+
+    media.addEventListener("click", event => {
+        event.preventDefault();
+        event.stopPropagation();
+
+        const image = media.querySelector(".certificate-image");
+        openCertificate(image);
+    });
+
+    media.addEventListener("keydown", event => {
+        if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+
+            openCertificate(
+                media.querySelector(".certificate-image")
+            );
+        }
+    });
+});
+
+// Close button
+closeButton.addEventListener("click", closeCertificate);
+
+// Click outside the card
+viewer.addEventListener("click", event => {
+    if (event.target === viewer) {
+        closeCertificate();
+    }
+});
+
+// Escape key
+document.addEventListener("keydown", event => {
+    if (
+        event.key === "Escape" &&
+        viewer.classList.contains("is-open")
+    ) {
+        closeCertificate();
+    }
+});
     // Hero 3D scene: a low-poly crystal with orbiting rings, rendered with Three.js.
     // If WebGL or the Three.js script is unavailable, the original SVG artwork stays visible.
     (() => {
