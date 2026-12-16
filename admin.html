@@ -1,28 +1,698 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111613"><title>Portfolio Admin | Rhishabh</title><link rel="stylesheet" href="css/variables.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap"><link rel="stylesheet" href="css/admin.css"><script type="module" src="js/admin/dashboard.js"></script><meta name="robots" content="noindex,nofollow"><link rel="manifest" href="admin.webmanifest"><link rel="apple-touch-icon" href="images/admin-icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Admin"><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./admin-sw.js").catch(console.warn));}</script></head><body class="admin-body"><p id="adminLoading" class="admin-loading" role="status">Loading…</p><section id="loginView" class="admin-login admin-hidden"><p class="admin-muted">PRIVATE OWNER AREA</p><h1>Portfolio <span class="admin-status">Admin</span></h1><p class="admin-muted">Sign in with the owner account configured in Supabase.</p><form id="loginForm" class="admin-form" method="post" onsubmit="event.preventDefault()"><label class="admin-field full">Email<input type="email" name="email" autocomplete="username" required></label><label class="admin-field full">Password<input type="password" name="password" autocomplete="current-password" required></label><button class="admin-button primary" type="submit">Sign in</button></form><p id="loginStatus" class="admin-notice" role="status"></p><a class="admin-muted" href="index.html">← Return to portfolio</a></section><div id="dashboardView" class="admin-shell admin-hidden"><aside class="admin-sidebar"><p class="admin-brand">RHISHABH<span>.</span></p><nav class="admin-nav" aria-label="Dashboard navigation"><button data-section="overview" aria-current="true">Overview</button><button data-section="projects">Projects</button><button data-section="certificates">Certificates</button><button data-section="messages">Messages <span id="unreadBadge" class="badge admin-hidden"></span></button></nav><div class="admin-toolbar"><button class="admin-button primary" id="installApp" type="button">Install app</button><button class="admin-button" id="logoutButton">Log out</button><button class="admin-button" id="viewSite" type="button">View site ↗</button></div></aside><main class="admin-main"><header class="admin-top"><div><h1 id="sectionTitle">Overview</h1></div><div class="admin-top-actions"><button class="admin-button" id="notificationButton" type="button">Enable notifications</button><span id="notificationState" role="status">Notifications off</span></div></header><section class="admin-section active" id="section-overview">
-<div class="admin-toolbar"><select id="visitRange" class="admin-button" aria-label="Time range"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option></select><button type="button" class="admin-button" id="refreshStats">Refresh</button><button type="button" class="admin-button" id="exportVisits">Export CSV</button></div>
-<div class="stat-grid"><article class="stat">Visits<strong id="statVisits">—</strong><small id="statChange"></small></article><article class="stat">Unique visitors<strong id="statUnique">—</strong><small id="statRepeat"></small></article><article class="stat">Visits today<strong id="statToday">—</strong></article><article class="stat">All-time visits<strong id="countVisits">—</strong></article><button type="button" class="stat" data-jump="messages">Unread messages<strong id="countUnread">—</strong><small id="countMessagesNote"></small></button><button type="button" class="stat" data-jump="projects">Projects<strong id="countProjects">—</strong><small id="projectsNote"></small></button><button type="button" class="stat" data-jump="certificates">Certificates<strong id="countCertificates">—</strong><small id="certificatesNote"></small></button></div>
-<div class="admin-panel"><h2>Visits per day</h2><div id="dayChart" class="chart"></div><p id="chartNote" class="admin-muted"></p></div>
-<div class="stat-split"><div class="admin-panel"><h2>Top countries</h2><ul id="countryList" class="rank"></ul></div><div class="admin-panel"><h2>Time of day</h2><ul id="hourList" class="rank"></ul></div></div>
-<h2>Recent visits</h2><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Country</th><th>Time</th></tr></thead><tbody id="visitsTable"></tbody></table></div></section><section class="admin-section" id="section-projects"><div class="admin-toolbar"><button class="admin-button primary" id="addProject">+ Add project</button></div><div id="projectEditor" class="admin-panel admin-hidden"><h2 id="projectFormTitle">Add project</h2><form id="projectForm" class="admin-form"><input type="hidden" name="id"><label class="admin-field">Title<input name="title" required maxlength="120"></label><label class="admin-field">Status<select name="status"><option>Published</option><option>Reworking</option><option>In progress</option><option>Work in progress</option><option>Completed</option></select></label><label class="admin-field full">Short description<textarea name="short_description" required maxlength="500"></textarea></label><label class="admin-field full">Description<textarea name="description" maxlength="5000"></textarea></label><label class="admin-field">Tools (comma separated)<input name="tools"></label><label class="admin-field">Category<select name="category"><option value="software">Software</option><option value="games">Games</option><option value="3d">3D</option></select></label><label class="admin-field">GitHub URL<input name="github_url" type="url"></label><label class="admin-field">Demo URL<input name="demo_url" type="url"></label><label class="admin-field">Preview image<input name="image" type="file" accept="image/png,image/jpeg,image/webp"></label><label class="admin-field">Display order<input name="display_order" type="number" value="0"></label><label class="admin-field"><span>Featured</span><input name="is_featured" type="checkbox"></label><label class="admin-field"><span>Visible publicly</span><input name="is_public" type="checkbox" checked></label><div class="admin-actions full"><button class="admin-button primary" type="submit">Save project</button><button class="admin-button" type="button" data-cancel="projectEditor">Cancel</button></div></form></div><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Project</th><th>Status</th><th>Visible</th><th>Actions</th></tr></thead><tbody id="projectsTable"></tbody></table></div></section><section class="admin-section" id="section-certificates"><div class="admin-toolbar"><button class="admin-button primary" id="addCertificate">+ Add certificate</button></div><div id="certificateEditor" class="admin-panel admin-hidden"><h2 id="certificateFormTitle">Add certificate</h2><form id="certificateForm" class="admin-form"><input type="hidden" name="id"><label class="admin-field">Title<input name="title" required></label><label class="admin-field">Issuer<input name="issuer"></label><label class="admin-field">Issue date<input name="issue_date" type="date"></label><label class="admin-field">Image<input name="image" type="file" accept="image/png,image/jpeg,image/webp"></label><label class="admin-field">Display order<input name="display_order" type="number" value="0"></label><label class="admin-field"><span>Visible publicly</span><input name="is_public" type="checkbox" checked></label><div class="admin-actions full"><button class="admin-button primary" type="submit">Save certificate</button><button class="admin-button" type="button" data-cancel="certificateEditor">Cancel</button></div></form></div><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Certificate</th><th>Issuer</th><th>Visible</th><th>Actions</th></tr></thead><tbody id="certificatesTable"></tbody></table></div></section><section class="admin-section" id="section-messages"><div class="admin-toolbar"><select id="messageFilter" class="admin-button"><option value="all">All messages</option><option value="unread">Unread only</option></select><select id="messageSort" class="admin-button"><option value="desc">Newest first</option><option value="asc">Oldest first</option></select></div><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Sender</th><th>Message</th><th>Date</th><th>Actions</th></tr></thead><tbody id="messagesTable"></tbody></table></div></section><p id="adminStatus" class="admin-notice" role="status"></p></main></div><script>
-// Never leave the page stuck: show the sign-in screen if startup fails or stalls.
-setTimeout(function(){
-  var l=document.getElementById('adminLoading');
-  if(l.classList.contains('admin-hidden'))return;
-  l.classList.add('admin-hidden');
-  document.getElementById('loginView').classList.remove('admin-hidden');
-  document.getElementById('loginStatus').textContent=location.protocol==='file:'
-    ?'Admin cannot run from a double-clicked file. Run "python -m http.server 8000" in the project folder, then open http://localhost:8000/admin.html'
-    :'The admin scripts did not finish loading. Check the browser console (F12) for errors.';
-},location.protocol==='file:'?0:6000);
-</script><script>
-(function(){
-  var button=document.getElementById('installApp'),promptEvent=null;
-  if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)button.classList.add('admin-hidden');
-  addEventListener('beforeinstallprompt',function(e){e.preventDefault();promptEvent=e;});
-  addEventListener('appinstalled',function(){button.classList.add('admin-hidden');});
-  button.onclick=function(){
-    if(promptEvent){promptEvent.prompt();promptEvent=null;return;}
-    alert('To install: in Chrome or Edge, open the browser menu and choose the install option. On iPhone, tap Share, then Add to Home Screen. If it is already installed, open it from your apps.');
-  };
-})();
-</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#111613">
+
+    <title>Portfolio Admin | Rhishabh</title>
+
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap">
+    <link rel="stylesheet" href="css/admin.css">
+
+    <script type="module" src="js/admin/dashboard.js"></script>
+
+    <meta name="robots" content="noindex,nofollow">
+    <link rel="manifest" href="admin.webmanifest">
+    <link rel="apple-touch-icon" href="images/admin-icon-180.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Admin">
+</head>
+
+<body class="admin-body">
+
+    <p id="adminLoading" class="admin-loading" role="status">
+        Loading…
+    </p>
+
+    <!-- LOGIN -->
+    <section id="loginView" class="admin-login admin-hidden">
+
+        <p class="admin-muted">PRIVATE OWNER AREA</p>
+
+        <h1>
+            Portfolio <span class="admin-status">Admin</span>
+        </h1>
+
+        <p class="admin-muted">
+            Sign in with the owner account configured in Supabase.
+        </p>
+
+        <form id="loginForm" class="admin-form" method="post" onsubmit="event.preventDefault()">
+
+            <label class="admin-field full">
+                Email
+                <input
+                    type="email"
+                    name="email"
+                    autocomplete="username"
+                    required
+                >
+            </label>
+
+            <label class="admin-field full">
+                Password
+                <input
+                    type="password"
+                    name="password"
+                    autocomplete="current-password"
+                    required
+                >
+            </label>
+
+            <button class="admin-button primary" type="submit">
+                Sign in
+            </button>
+
+        </form>
+
+        <p id="loginStatus" class="admin-notice" role="status"></p>
+
+        <a class="admin-muted" href="index.html">
+            ← Return to portfolio
+        </a>
+
+    </section>
+
+
+    <!-- DASHBOARD -->
+    <div id="dashboardView" class="admin-shell admin-hidden">
+
+        <!-- SIDEBAR -->
+        <aside class="admin-sidebar">
+
+            <p class="admin-brand">
+                RHISHABH<span>.</span>
+            </p>
+
+            <nav class="admin-nav" aria-label="Dashboard navigation">
+
+                <button data-section="overview" aria-current="true">
+                    Overview
+                </button>
+
+                <button data-section="projects">
+                    Projects
+                </button>
+
+                <button data-section="certificates">
+                    Certificates
+                </button>
+
+                <button data-section="messages">
+                    Messages
+                    <span id="unreadBadge" class="badge admin-hidden"></span>
+                </button>
+
+            </nav>
+
+            <div class="admin-toolbar">
+
+                <button
+                    class="admin-button primary"
+                    id="installApp"
+                    type="button"
+                >
+                    Install app
+                </button>
+
+                <button
+                    class="admin-button"
+                    id="logoutButton"
+                >
+                    Log out
+                </button>
+
+                <button
+                    class="admin-button"
+                    id="viewSite"
+                    type="button"
+                >
+                    View site ↗
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="admin-main">
+
+            <!-- HEADER -->
+            <header class="admin-top">
+
+                <div>
+                    <h1 id="sectionTitle">Overview</h1>
+                </div>
+
+                <div
+                    class="admin-top-actions"
+                    style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;"
+                >
+
+                    <button
+                        class="admin-button"
+                        id="notificationButton"
+                        type="button"
+                        aria-pressed="false"
+                    >
+                        Enable notifications
+                    </button>
+
+                    <span
+                        id="notificationState"
+                        role="status"
+                        style="font-size:.8rem;color:var(--admin-muted);"
+                    >
+                        Notifications off
+                    </span>
+
+                </div>
+
+            </header>
+
+
+            <!-- OVERVIEW -->
+            <section class="admin-section active" id="section-overview">
+
+                <!-- FIRST ROW: REFRESH AND EXPORT -->
+                <div class="admin-toolbar">
+
+                    <button
+                        type="button"
+                        class="admin-button"
+                        id="refreshStats"
+                    >
+                        Refresh
+                    </button>
+
+                    <button
+                        type="button"
+                        class="admin-button"
+                        id="exportVisits"
+                    >
+                        Export CSV
+                    </button>
+
+                </div>
+
+
+                <!-- SECOND ROW: DATE RANGE -->
+                <div class="admin-toolbar">
+
+                    <select
+                        id="visitRange"
+                        class="admin-button"
+                        aria-label="Time range"
+                    >
+                        <option value="7">Last 7 days</option>
+                        <option value="30" selected>Last 30 days</option>
+                        <option value="90">Last 90 days</option>
+                    </select>
+
+                </div>
+
+
+                <!-- STATISTICS -->
+                <div class="stat-grid">
+
+                    <article class="stat">
+                        Visits
+                        <strong id="statVisits">—</strong>
+                        <small id="statChange"></small>
+                    </article>
+
+                    <article class="stat">
+                        Unique visitors
+                        <strong id="statUnique">—</strong>
+                        <small id="statRepeat"></small>
+                    </article>
+
+                    <article class="stat">
+                        Visits today
+                        <strong id="statToday">—</strong>
+                    </article>
+
+                    <article class="stat">
+                        All-time visits
+                        <strong id="countVisits">—</strong>
+                    </article>
+
+                    <button
+                        type="button"
+                        class="stat"
+                        data-jump="messages"
+                    >
+                        Unread messages
+                        <strong id="countUnread">—</strong>
+                        <small id="countMessagesNote"></small>
+                    </button>
+
+                    <button
+                        type="button"
+                        class="stat"
+                        data-jump="projects"
+                    >
+                        Projects
+                        <strong id="countProjects">—</strong>
+                        <small id="projectsNote"></small>
+                    </button>
+
+                    <button
+                        type="button"
+                        class="stat"
+                        data-jump="certificates"
+                    >
+                        Certificates
+                        <strong id="countCertificates">—</strong>
+                        <small id="certificatesNote"></small>
+                    </button>
+
+                </div>
+
+
+                <!-- VISITS CHART -->
+                <div class="admin-panel">
+
+                    <h2>Visits per day</h2>
+
+                    <div id="dayChart" class="chart"></div>
+
+                    <p id="chartNote" class="admin-muted"></p>
+
+                </div>
+
+
+                <!-- COUNTRY AND TIME STATISTICS -->
+                <div class="stat-split">
+
+                    <div class="admin-panel">
+                        <h2>Top countries</h2>
+                        <ul id="countryList" class="rank"></ul>
+                    </div>
+
+                    <div class="admin-panel">
+                        <h2>Time of day</h2>
+                        <ul id="hourList" class="rank"></ul>
+                    </div>
+
+                </div>
+
+
+                <!-- RECENT VISITS -->
+                <h2>Recent visits</h2>
+
+                <div class="admin-table-wrap">
+
+                    <table class="admin-table">
+
+                        <thead>
+                            <tr>
+                                <th>Country</th>
+                                <th>Time</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="visitsTable"></tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- PROJECTS -->
+            <section class="admin-section" id="section-projects">
+
+                <div class="admin-toolbar">
+
+                    <button
+                        class="admin-button primary"
+                        id="addProject"
+                    >
+                        + Add project
+                    </button>
+
+                </div>
+
+                <div id="projectEditor" class="admin-panel admin-hidden">
+
+                    <h2 id="projectFormTitle">Add project</h2>
+
+                    <form id="projectForm" class="admin-form">
+
+                        <input type="hidden" name="id">
+
+                        <label class="admin-field">
+                            Title
+                            <input name="title" required maxlength="120">
+                        </label>
+
+                        <label class="admin-field">
+                            Status
+                            <select name="status">
+                                <option>Published</option>
+                                <option>Reworking</option>
+                                <option>In progress</option>
+                                <option>Work in progress</option>
+                                <option>Completed</option>
+                            </select>
+                        </label>
+
+                        <label class="admin-field full">
+                            Short description
+                            <textarea
+                                name="short_description"
+                                required
+                                maxlength="500"
+                            ></textarea>
+                        </label>
+
+                        <label class="admin-field full">
+                            Description
+                            <textarea
+                                name="description"
+                                maxlength="5000"
+                            ></textarea>
+                        </label>
+
+                        <label class="admin-field">
+                            Tools (comma separated)
+                            <input name="tools">
+                        </label>
+
+                        <label class="admin-field">
+                            Category
+                            <select name="category">
+                                <option value="software">Software</option>
+                                <option value="games">Games</option>
+                                <option value="3d">3D</option>
+                            </select>
+                        </label>
+
+                        <label class="admin-field">
+                            GitHub URL
+                            <input name="github_url" type="url">
+                        </label>
+
+                        <label class="admin-field">
+                            Demo URL
+                            <input name="demo_url" type="url">
+                        </label>
+
+                        <label class="admin-field">
+                            Preview image
+                            <input
+                                name="image"
+                                type="file"
+                                accept="image/png,image/jpeg,image/webp"
+                            >
+                        </label>
+
+                        <label class="admin-field">
+                            Display order
+                            <input
+                                name="display_order"
+                                type="number"
+                                value="0"
+                            >
+                        </label>
+
+                        <label class="admin-field">
+                            <span>Featured</span>
+                            <input name="is_featured" type="checkbox">
+                        </label>
+
+                        <label class="admin-field">
+                            <span>Visible publicly</span>
+                            <input name="is_public" type="checkbox" checked>
+                        </label>
+
+                        <div class="admin-actions full">
+
+                            <button
+                                class="admin-button primary"
+                                type="submit"
+                            >
+                                Save project
+                            </button>
+
+                            <button
+                                class="admin-button"
+                                type="button"
+                                data-cancel="projectEditor"
+                            >
+                                Cancel
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+
+                <div class="admin-table-wrap">
+
+                    <table class="admin-table">
+
+                        <thead>
+                            <tr>
+                                <th>Project</th>
+                                <th>Status</th>
+                                <th>Visible</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="projectsTable"></tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- CERTIFICATES -->
+            <section class="admin-section" id="section-certificates">
+
+                <div class="admin-toolbar">
+
+                    <button
+                        class="admin-button primary"
+                        id="addCertificate"
+                    >
+                        + Add certificate
+                    </button>
+
+                </div>
+
+                <div id="certificateEditor" class="admin-panel admin-hidden">
+
+                    <h2 id="certificateFormTitle">
+                        Add certificate
+                    </h2>
+
+                    <form id="certificateForm" class="admin-form">
+
+                        <input type="hidden" name="id">
+
+                        <label class="admin-field">
+                            Title
+                            <input name="title" required>
+                        </label>
+
+                        <label class="admin-field">
+                            Issuer
+                            <input name="issuer">
+                        </label>
+
+                        <label class="admin-field">
+                            Issue date
+                            <input name="issue_date" type="date">
+                        </label>
+
+                        <label class="admin-field">
+                            Image
+                            <input
+                                name="image"
+                                type="file"
+                                accept="image/png,image/jpeg,image/webp"
+                            >
+                        </label>
+
+                        <label class="admin-field">
+                            Display order
+                            <input
+                                name="display_order"
+                                type="number"
+                                value="0"
+                            >
+                        </label>
+
+                        <label class="admin-field">
+                            <span>Visible publicly</span>
+                            <input name="is_public" type="checkbox" checked>
+                        </label>
+
+                        <div class="admin-actions full">
+
+                            <button
+                                class="admin-button primary"
+                                type="submit"
+                            >
+                                Save certificate
+                            </button>
+
+                            <button
+                                class="admin-button"
+                                type="button"
+                                data-cancel="certificateEditor"
+                            >
+                                Cancel
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+
+                <div class="admin-table-wrap">
+
+                    <table class="admin-table">
+
+                        <thead>
+                            <tr>
+                                <th>Certificate</th>
+                                <th>Issuer</th>
+                                <th>Visible</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="certificatesTable"></tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- MESSAGES -->
+            <section class="admin-section" id="section-messages">
+
+                <div class="admin-toolbar">
+
+                    <select id="messageFilter" class="admin-button">
+                        <option value="all">All messages</option>
+                        <option value="unread">Unread only</option>
+                    </select>
+
+                    <select id="messageSort" class="admin-button">
+                        <option value="desc">Newest first</option>
+                        <option value="asc">Oldest first</option>
+                    </select>
+
+                </div>
+
+                <div class="admin-table-wrap">
+
+                    <table class="admin-table">
+
+                        <thead>
+                            <tr>
+                                <th>Sender</th>
+                                <th>Message</th>
+                                <th>Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="messagesTable"></tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <p id="adminStatus" class="admin-notice" role="status"></p>
+
+        </main>
+
+    </div>
+
+
+    <!-- STARTUP FALLBACK -->
+    <script>
+        setTimeout(function () {
+
+            var loading = document.getElementById('adminLoading');
+
+            if (loading.classList.contains('admin-hidden')) {
+                return;
+            }
+
+            loading.classList.add('admin-hidden');
+
+            document.getElementById('loginView').classList.remove('admin-hidden');
+
+            document.getElementById('loginStatus').textContent =
+                location.protocol === 'file:'
+                    ? 'Admin cannot run from a double-clicked file. Run "python -m http.server 8000" in the project folder, then open http://localhost:8000/admin.html'
+                    : 'The admin scripts did not finish loading. Check the browser console (F12) for errors.';
+
+        }, location.protocol === 'file:' ? 0 : 6000);
+    </script>
+
+
+    <!-- APP INSTALL -->
+    <script>
+        (function () {
+
+            var button = document.getElementById('installApp');
+            var promptEvent = null;
+
+            if (
+                matchMedia('(display-mode: standalone)').matches ||
+                navigator.standalone
+            ) {
+                button.classList.add('admin-hidden');
+            }
+
+            addEventListener('beforeinstallprompt', function (e) {
+                e.preventDefault();
+                promptEvent = e;
+            });
+
+            addEventListener('appinstalled', function () {
+                button.classList.add('admin-hidden');
+            });
+
+            button.onclick = function () {
+
+                if (promptEvent) {
+                    promptEvent.prompt();
+                    promptEvent = null;
+                    return;
+                }
+
+                alert(
+                    'To install: in Chrome or Edge, open the browser menu and choose the install option. On iPhone, tap Share, then Add to Home Screen. If it is already installed, open it from your apps.'
+                );
+
+            };
+
+        })();
+    </script>
+
+</body>
+</html>
