@@ -26,3 +26,8 @@ select.admin-button{clip-path:none;border:2px solid var(--edge);font-family:var(
 .admin-field input:focus,.admin-field textarea:focus,.admin-field select:focus{outline:2px solid var(--admin-accent)}
 .admin-nav button:focus-visible,button.admin-button:focus-visible{outline:3px solid #e6ece8;outline-offset:3px}
 @media(max-width:900px){.admin-nav{padding:4px 6px 8px}}
+.admin-sidebar{display:flex;flex-direction:column}
+.admin-sidebar .admin-toolbar{margin-top:auto;flex-direction:column;gap:14px;padding:0 6px 6px}
+.admin-sidebar .admin-toolbar button{text-align:center}
+#replyEditor{margin-bottom:24px}
+@media(max-width:900px){.admin-sidebar .admin-toolbar{flex-direction:row;margin-top:14px}}
