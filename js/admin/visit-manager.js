@@ -1,15 +1,2 @@
-import {getSupabase} from '../supabase.js';
-import {$,escapeHTML} from './admin-ui.js';
-const names=new Intl.DisplayNames(['en'],{type:'region'});
-const countryName=code=>{try{return code?names.of(code):'Unknown';}catch{return code;}};
-export async function loadVisits(){
-  try{
-    const db=await getSupabase();
-    const {data,count,error}=await db.from('page_visits').select('country,visited_at',{count:'exact'}).order('visited_at',{ascending:false}).limit(50);
-    if(error)throw error;
-    $('#countVisits').textContent=count??0;
-    $('#visitsTable').innerHTML=data.map(v=>`<tr><td>${escapeHTML(countryName(v.country))}</td><td>${new Date(v.visited_at).toLocaleString()}</td></tr>`).join('')||'<tr><td colspan="2">No visits recorded yet.</td></tr>';
-  }catch(e){
-    $('#visitsTable').innerHTML=`<tr><td colspan="2">Could not load visits: ${escapeHTML(e.message)}</td></tr>`;
-  }
-}
+import {getSupabase} from '../supabase.js';import {signIn,requireOwner,signOut} from './auth.js';import {$,notify} from './admin-ui.js';import {loadProjects,initProjectManager} from './project-manager.js';import {loadCertificates,initCertificateManager} from './certificate-manager.js';import {loadVisits,initVisitManager} from './visit-manager.js';import {loadMessages,initMessageManager} from './message-manager.js';
+function showLogin(){$('#adminLoading').classList.add('admin-hidden');$('#loginView').classList.remove('admin-hidden');}function showDashboard(user){$('#adminLoading').classList.add('admin-hidden');$('#loginView').classList.add('admin-hidden');$('#dashboardView').classList.remove('admin-hidden');}function activate(name){document.querySelectorAll('.admin-section').forEach(x=>x.classList.toggle('active',x.id===`section-${name}`));document.querySelectorAll('[data-section]').forEach(x=>x.setAttribute('aria-current',String(x.dataset.section===name)));$('#sectionTitle').textContent=name[0].toUpperCase()+name.slice(1);}document.querySelectorAll('[data-section]').forEach(b=>b.addEventListener('click',()=>activate(b.dataset.section)));document.querySelectorAll('[data-cancel]').forEach(b=>b.addEventListener('click',()=>$('#'+b.dataset.cancel).classList.add('admin-hidden')));$('#loginForm').addEventListener('submit',async e=>{e.preventDefault();const f=e.currentTarget;try{const user=await signIn(f.email.value,f.password.value);showDashboard(user);await refresh();}catch(err){$('#loginStatus').textContent=err.message;}});$('#viewSite').onclick=()=>{location.href='index.html';};$('#logoutButton').onclick=async()=>{await signOut();location.reload();};async function refresh(){try{await Promise.all([loadProjects(),loadCertificates(),loadMessages(),loadVisits()]);notify('Dashboard data loaded.');}catch(e){notify(e.message);}}initProjectManager();initCertificateManager();initMessageManager();initVisitManager();document.querySelectorAll('[data-jump]').forEach(b=>b.addEventListener('click',()=>activate(b.dataset.jump)));try{const user=await requireOwner();if(user){showDashboard(user);await refresh();}else showLogin();}catch(e){showLogin();$('#loginStatus').textContent=e.message;}
