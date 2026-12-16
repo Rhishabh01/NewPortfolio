@@ -1,9 +1,9 @@
 {
   "name": "Portfolio Admin",
   "short_name": "Admin",
-  "id": "admin.html",
-  "start_url": "admin.html",
-  "scope": "admin",
+  "id": "./admin.html",
+  "start_url": "./admin.html",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#111613",
   "theme_color": "#111613",
