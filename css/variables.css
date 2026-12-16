@@ -1,0 +1,15 @@
+/* Shared design tokens extracted from the original portfolio. */
+:root {
+      color-scheme: dark;
+      --bg: #111613;
+      --surface: #171e1a;
+      --surface-raised: #1d2622;
+      --text: #e6ece8;
+      --muted: #a2aea7;
+      --subtle: #78857e;
+      --line: rgba(226, 236, 230, .12);
+      --line-strong: rgba(77, 176, 143, .38);
+      --accent: #4db08f;
+      --accent-dark: #0c1f17;
+      --max: 1700px;
+    }

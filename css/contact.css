@@ -1,0 +1,232 @@
+/* Contact section only: lobby style, site theme colors.
+   Link this AFTER css/responsive.css. */
+
+#contact {
+  --br-deep: var(--bg);
+  --br-blue: var(--surface-raised);
+  --br-sky: var(--accent);
+  --br-yellow: var(--accent);
+  --br-ink: var(--accent-dark);
+  --br-white: var(--text);
+  --br-display: "Lilita One", Impact, sans-serif;
+}
+
+#contact .contact-panel {
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  gap: 40px;
+  align-items: start;
+  padding: 48px;
+  color: var(--br-white);
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background:
+    linear-gradient(115deg, transparent 55%, rgba(226,236,230,.04) 55% 68%, transparent 68%),
+    radial-gradient(circle at 80% 20%, rgba(77,176,143,.28), transparent 55%),
+    linear-gradient(160deg, var(--br-blue), var(--br-deep));
+  clip-path: polygon(0 18px, 100% 0, 100% calc(100% - 18px), 0 100%);
+}
+
+/* Headings */
+#contact .contact-eyebrow {
+  display: inline-block;
+  padding: 4px 16px;
+  font: 1rem var(--br-display);
+  letter-spacing: .04em;
+  color: var(--br-ink);
+  background: var(--br-yellow);
+  transform: skewX(-10deg);
+}
+
+#contact h2 {
+  margin: 18px 0 14px;
+  font: italic 400 clamp(2.4rem, 5vw, 4rem)/.95 var(--br-display);
+  text-transform: uppercase;
+  color: var(--br-white);
+  text-shadow: 0 5px 0 var(--br-ink);
+}
+
+#contact .contact-copy p {
+  max-width: 46ch;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* Social tabs */
+#contact .socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 24px 0;
+}
+
+#contact .socials a {
+  padding: 10px 20px;
+  font: 1.05rem var(--br-display);
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--br-white);
+  background: rgba(12,31,23,.65);
+  border: 0;
+  border-bottom: 4px solid var(--br-sky);
+  border-radius: 0;
+  transform: skewX(-10deg);
+  transition: background .15s, color .15s, transform .15s;
+}
+
+#contact .socials a:hover {
+  color: var(--br-ink);
+  background: var(--br-white);
+  transform: skewX(-10deg) translateY(-3px);
+}
+
+#contact .contact-direct-label {
+  display: block;
+  margin-bottom: 12px;
+  font: 1rem var(--br-display);
+  color: var(--br-yellow);
+}
+
+#contact .contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+#contact .email-text {
+  flex-basis: 100%;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+/* Buttons */
+#contact .btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 26px;
+  font: italic 1.2rem var(--br-display);
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 0;
+  border-radius: 0;
+  cursor: pointer;
+  clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+  transition: transform .12s, filter .12s;
+}
+
+#contact .btn-primary {
+  color: var(--br-ink);
+  background: var(--br-yellow);
+  box-shadow: inset 0 -6px 0 #35806a;
+}
+
+#contact .btn-secondary {
+  color: var(--br-white);
+  background: var(--br-blue);
+  box-shadow: inset 0 -6px 0 var(--br-ink);
+}
+
+#contact .btn:hover { filter: brightness(1.12); transform: scale(1.04); }
+#contact .btn:active { transform: scale(.97); }
+
+/* Form card */
+#contact .contact-form-card {
+  padding: 0 0 24px;
+  background: rgba(12,31,23,.82);
+  border: 3px solid var(--br-sky);
+  border-radius: 0;
+  box-shadow: 8px 8px 0 rgba(12,31,23,.55);
+}
+
+#contact .contact-form-heading {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 22px;
+  font: italic 1.5rem var(--br-display);
+  color: var(--br-ink);
+  background: linear-gradient(90deg, #6cc7a8, var(--br-sky));
+  border: 0;
+}
+
+#contact .portfolio-contact-form {
+  display: grid;
+  gap: 16px;
+  padding: 22px 22px 0;
+}
+
+#contact .portfolio-contact-form label {
+  display: grid;
+  gap: 6px;
+  font: 1rem var(--br-display);
+  color: var(--br-white);
+}
+
+#contact input,
+#contact textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  font: 1rem system-ui, sans-serif;
+  color: var(--br-white);
+  background: var(--br-deep);
+  border: 2px solid var(--line-strong);
+  border-radius: 0;
+}
+
+#contact textarea { resize: vertical; }
+#contact input::placeholder,
+#contact textarea::placeholder { color: var(--muted); }
+
+#contact input:focus,
+#contact textarea:focus {
+  outline: none;
+  border-color: var(--br-yellow);
+  background: var(--surface);
+}
+
+#contact a:focus-visible,
+#contact button:focus-visible {
+  outline: 3px solid var(--br-white);
+  outline-offset: 3px;
+  clip-path: none;
+}
+
+#contact .contact-submit { width: 100%; }
+
+#contact .contact-form-status {
+  min-height: 1.2em;
+  margin: 0;
+  color: var(--br-yellow);
+}
+
+@media (max-width: 820px) {
+  #contact .contact-panel {
+    grid-template-columns: 1fr;
+    padding: 40px 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #contact * { transition: none !important; }
+}
+
+/* Overrides for existing portfolio styles */
+#contact .btn::before,
+#contact .socials a::before { display: none; }
+
+#contact .socials a { display: inline-flex; align-items: center; }
+
+#contact .contact-copy h2 {
+  margin: 18px 0 14px !important;
+  font-size: clamp(2.4rem, 5vw, 4rem) !important;
+  letter-spacing: .01em !important;
+}
+
+#contact .portfolio-contact-form { margin: 0; }
+#contact .contact-form-mark { color: var(--br-ink); }
+#contact input:focus,
+#contact textarea:focus { box-shadow: none; }

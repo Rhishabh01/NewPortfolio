@@ -1,0 +1,1619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111613">
+  <meta name="description" content="Portfolio of P.R Rhishabh, a Computer Science and Engineering student interested in software development, game development, cybersecurity, and 3D modeling.">
+  <title>P.R Rhishabh | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #111613;
+      --surface: #171e1a;
+      --surface-raised: #1d2622;
+      --text: #e6ece8;
+      --muted: #a2aea7;
+      --subtle: #78857e;
+      --line: rgba(226, 236, 230, .12);
+      --line-strong: rgba(77, 176, 143, .38);
+      --accent: #4db08f;
+      --accent-dark: #0c1f17;
+      --max: 1700px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 86px; }
+    body {
+      margin: 0;
+      overflow-x: hidden;
+      color: var(--text);
+      background: #111613;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button:focus-visible, a:focus-visible { outline: 2px solid #8fd9bd; outline-offset: 3px; filter: brightness(1.12); }
+    ::selection { color: var(--accent-dark); background: var(--accent); }
+
+    .wrap { width: min(var(--max), calc(100% - 100px)); margin-inline: auto; }
+    .progress { position: fixed; z-index: 100; inset: 0 auto auto 0; width: 0; height: 2px; background: var(--accent); }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(17, 22, 19, .96);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav { min-height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .nav-links { display: flex; align-items: center; gap: 7px; color: var(--muted); font-size: .78rem; }
+    .nav-links a {
+      position: relative;
+      display: inline-flex;
+      min-height: 39px;
+      align-items: center;
+      padding: 0 13px;
+      color: var(--muted);
+      background: rgba(23, 30, 26, .9);
+      border: 1px solid rgba(226, 236, 230, .1);
+      clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+      font-size: .72rem;
+      font-weight: 750;
+      letter-spacing: .065em;
+      text-transform: uppercase;
+      transition: color .16s ease, background .16s ease, border-color .16s ease, transform .16s ease, box-shadow .16s ease;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: #e6ece8;
+      background: rgba(77, 176, 143, .23);
+      border-color: rgba(77, 176, 143, .72);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 2px 0 rgba(0,0,0,.28);
+      transform: translateY(-1px);
+    }
+    .nav-cta, .btn {
+      position: relative;
+      isolation: isolate;
+      cursor: pointer;
+      display: inline-flex;
+      min-height: 46px;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 0 19px;
+      border: 1px solid rgba(77, 176, 143, .72);
+      border-radius: 0;
+      clip-path: polygon(0 0, calc(100% - 11px) 0, 100% 11px, 100% 100%, 11px 100%, 0 calc(100% - 11px));
+      font-size: .73rem;
+      font-weight: 800;
+      letter-spacing: .075em;
+      text-transform: uppercase;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.1), 0 3px 0 rgba(0,0,0,.38);
+      transition: background .16s ease, color .16s ease, border-color .16s ease, transform .16s ease, box-shadow .16s ease;
+    }
+    .nav-cta {
+      min-height: 40px;
+      color: #e6ece8;
+      background: #1d2622;
+    }
+    .nav-cta::before, .btn::before {
+      content: "";
+      position: absolute;
+      z-index: 1;
+      inset: 3px;
+      border: 1px solid rgba(255,255,255,.09);
+      clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+      pointer-events: none;
+    }
+    .nav-cta:hover, .btn-secondary:hover {
+      color: #e6ece8;
+      background: #26332d;
+      border-color: #6cc7a8;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 3px 0 #111613;
+      transform: translateY(-2px);
+    }
+    .nav-cta:active, .btn:active, .filter:active { transform: translateY(1px); box-shadow: inset 0 2px 5px rgba(0,0,0,.22); }
+    .nav-cta span, .btn .arrow { color: inherit; }
+
+    /* Hero */
+    .hero { padding-top: 88px; padding-bottom: 88px; border-bottom: 1px solid var(--line); }
+    .hero-layout { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(340px, .92fr); align-items: center; gap: 42px; }
+    .hero-copy { min-width: 0; }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(3.3rem, 7.4vw, 6.25rem);
+      line-height: 1;
+      letter-spacing: -.075em;
+      font-weight: 780;
+    }
+    .hero-role { margin: 0 0 23px; color: var(--accent); font-size: 1.02rem; font-weight: 650; letter-spacing: .005em; }
+    .hero-intro { max-width: 650px; margin: 0; color: var(--muted); font-size: 1rem; line-height: 1.85; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 11px; margin-top: 28px; }
+    .hero-art {
+      position: relative;
+      min-width: 0;
+      aspect-ratio: 1.12 / 1;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      isolation: isolate;
+      border: 1px solid rgba(77, 176, 143,.15);
+      background: #171e1a;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.035);
+      clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px));
+    }
+    .hero-art::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border: 1px solid rgba(77, 176, 143,.08);
+      pointer-events: none;
+      clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+    }
+    .hero-canvas { position: absolute; inset: 0; z-index: 1; display: none; width: 100%; height: 100%; }
+    .hero-art.is-3d { cursor: grab; touch-action: none; user-select: none; -webkit-touch-callout: none; -webkit-user-select: none; }
+    .hero-art.is-3d.is-dragging { cursor: grabbing; }
+    .hero-art.is-3d .hero-canvas { display: block; }
+    .hero-art.is-3d .hero-fallback { display: none; }
+    .hero-hint {
+      position: absolute;
+      left: 26px;
+      bottom: 20px;
+      z-index: 2;
+      display: none;
+      color: var(--subtle);
+      font-size: .74rem;
+      pointer-events: none;
+      transition: opacity .5s ease;
+    }
+    .hero-art.is-3d .hero-hint { display: block; }
+    .hero-art.is-touched .hero-hint { opacity: 0; }
+    .hero-art svg { position: relative; z-index: 1; display: block; width: 100%; height: 100%; overflow: visible; }
+    .hero-facts { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 32px; color: var(--muted); font-size: .8rem; }
+    .btn-primary {
+      color: #0c1f17;
+      background: #4db08f;
+      border-color: #8fd9bd;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.36), 0 3px 0 #2f6b56;
+    }
+    .btn-primary:hover {
+      color: #0c1f17;
+      background: #6cc7a8;
+      border-color: #8fd9bd;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.48), 0 3px 0 #2f6b56;
+      transform: translateY(-2px);
+    }
+    .btn-secondary { color: #e6ece8; background: #1d2622; }
+    .hero-facts { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 38px; color: var(--muted); font-size: .82rem; }
+    .hero-facts span { display: inline-flex; align-items: center; gap: 8px; }
+    .hero-facts strong { color: var(--text); font-weight: 650; }
+    .fact-dot { width: 6px; height: 6px; flex: 0 0 6px; background: var(--accent); }
+
+    /* Sections */
+    .section { padding: 84px 0; border-bottom: 1px solid var(--line); }
+    .section-heading { margin: 0 0 30px; font-size: clamp(1.8rem, 3.4vw, 2.5rem); line-height: 1.15; letter-spacing: -.05em; font-weight: 720; }
+
+    /* Work */
+    .filters { display: flex; flex-wrap: wrap; gap: 2px; margin: 0 0 22px; }
+    .filter {
+      position: relative;
+      min-height: 36px;
+      padding: 0 14px;
+      color: var(--muted);
+      border: 1px solid rgba(226, 236, 230, .14);
+      border-radius: 0;
+      background: #1d2622;
+      clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+      font-size: .7rem;
+      font-weight: 800;
+      letter-spacing: .065em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 2px 0 rgba(0,0,0,.3);
+      transition: color .16s ease, background .16s ease, border-color .16s ease, transform .16s ease, box-shadow .16s ease;
+    }
+    .filter:hover {
+      color: #e6ece8;
+      background: #26332d;
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+    .filter.active {
+      color: #0c1f17;
+      background: #4db08f;
+      border-color: #8fd9bd;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.36), 0 2px 0 #2f6b56;
+    }
+    .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .project-card {
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      transition: border-color .2s ease, transform .2s ease;
+    }
+    .project-card:hover { transform: translateY(-3px); border-color: var(--line-strong); }
+    .project-card[hidden] { display: none; }
+    .project-thumb {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #171e1a;
+      border-bottom: 1px solid var(--line);
+    }
+    /* Add your own preview inside each .project-thumb, for example:
+       <img src="images/vigilantlink.jpg" alt="VigilantLink preview"> */
+    .project-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .project-thumb-image { display: grid; place-items: center; overflow: hidden; }
+    .project-thumb-image img { width: 100%; height: 100%; object-fit:contain; }
+    .drone-rush-preview { background: #111613; }
+    .reference-preview { background: #171e1a; }
+    .project-note a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+    .project-info { padding: 22px 23px 23px; }
+    .project-title-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 9px; }
+    .project-title-row h3 { margin: 0; font-size: 1.22rem; line-height: 1.3; letter-spacing: -.025em; }
+    .project-state { flex: 0 0 auto; color: var(--accent); font-size: .7rem; }
+    .project-info p { margin: 0 0 17px; color: var(--muted); font-size: .88rem; line-height: 1.75; }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 19px; }
+    .tag, .skill {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 9px;
+      color: #b3c0b8;
+      background: #1d2622;
+      border: 1px solid rgba(226, 236, 230, .1);
+      font-size: .7rem;
+    }
+    .project-note { display: inline-block; color: var(--subtle); font-size: .76rem; }
+
+    /* About and skills */
+    .about-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); gap: 72px; align-items: start; }
+    .about-copy p { max-width: 650px; margin: 0 0 16px; color: var(--muted); font-size: .94rem; line-height: 1.9; }
+    .about-copy .about-lead { margin-bottom: 19px; color: #e6ece8; font-size: 1.04rem; line-height: 1.85; }
+    .about-focus {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 9px;
+      margin-top: 26px;
+    }
+    .about-focus-item {
+      min-width: 0;
+      padding: 13px 12px 14px;
+      border: 1px solid var(--line);
+      border-top: 2px solid rgba(77, 176, 143,.62);
+      background: rgba(23, 30, 26, .9);
+    }
+    .about-focus-item strong { display: block; margin-bottom: 4px; color: #e6ece8; font-size: .76rem; line-height: 1.4; }
+    .about-focus-item span { display: block; color: var(--subtle); font-size: .68rem; line-height: 1.5; }
+    .skill-groups { display: grid; gap: 22px; }
+    .skill-group h3 { margin: 0 0 10px; font-size: .88rem; font-weight: 680; }
+    .skill-list { display: flex; flex-wrap: wrap; gap: 7px; }
+
+    /* Experience and recognition — certificate cards flip on hover */
+    .experience-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .experience-card {
+      min-width: 0;
+      min-height: 390px;
+      perspective: 1400px;
+      outline: none;
+      cursor: pointer;
+    }
+    .experience-card-inner {
+      position: relative;
+      width: 100%;
+      min-height: 390px;
+      height: 100%;
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform .6s cubic-bezier(.2,.72,.2,1);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .experience-card:hover .experience-card-inner { transform: rotateY(180deg); }
+    }
+    .experience-card:focus-visible .experience-card-inner,
+    .experience-card.is-flipped .experience-card-inner { transform: rotateY(180deg); }
+    .experience-face {
+      --face-line: var(--line);
+      --notch: #111613;
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      min-height: 390px;
+      padding: 24px;
+      overflow: hidden;
+      background: #1d2622;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      box-shadow: inset 0 0 0 1px var(--face-line), inset 0 1px 0 rgba(255,255,255,.035);
+    }
+    /* Cut corners are painted as flat overlays; clip-path on a rotating 3D face forces a costly offscreen render every frame. */
+    .experience-face::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      background:
+        linear-gradient(to bottom left, var(--notch) 0 calc(50% - .5px), var(--face-line) calc(50% - .5px) calc(50% + .5px), transparent calc(50% + .5px)) top right / 16px 16px no-repeat,
+        linear-gradient(to top right, var(--notch) 0 calc(50% - .5px), var(--face-line) calc(50% - .5px) calc(50% + .5px), transparent calc(50% + .5px)) bottom left / 16px 16px no-repeat;
+    }
+    .experience-front::before, .experience-back::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 4px;
+      height: 100%;
+      background: var(--accent);
+    }
+    .experience-front { z-index: 2; }
+    .experience-front h3 { margin: 0 0 7px; font-size: 1.08rem; }
+    .experience-org { margin-bottom: 12px; color: var(--accent); font-size: .82rem; }
+    .experience-front p { margin: 0 0 16px; color: var(--muted); font-size: .87rem; line-height: 1.75; }
+    .experience-date { color: var(--subtle); font-size: .72rem; }
+    .certificate-hint {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: auto;
+      padding-top: 22px;
+      color: #e6ece8;
+      font-size: .69rem;
+      font-weight: 800;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+    .certificate-hint span { color: var(--accent); font-size: 1.12rem; }
+    .experience-back {
+      z-index: 1;
+      transform: rotateY(180deg);
+      --face-line: rgba(77, 176, 143,.42);
+      background: #1d2622;
+    }
+    .certificate-back-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: #e6ece8;
+      font-size: .78rem;
+      font-weight: 750;
+      letter-spacing: .055em;
+      text-transform: uppercase;
+    }
+    .certificate-back-heading span:last-child { color: var(--accent); font-size: 1rem; }
+    .certificate-media {
+      display: grid;
+      place-items: center;
+      flex: 1;
+      min-height: 0;
+      margin-top: 15px;
+      padding: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(77, 176, 143,.22);
+      background: #111613;
+    }
+    .certificate-image { display: block; width: 100%; height: 100%; max-height: 285px; object-fit: contain; }
+    .certificate-fallback { max-width: 260px; margin: 0; color: var(--muted); text-align: center; font-size: .78rem; line-height: 1.65; }
+    .certificate-fallback code { display: inline-block; margin-top: 6px; color: var(--accent); overflow-wrap: anywhere; }
+    .certificate-back-foot { margin: 11px 0 0; color: var(--subtle); font-size: .67rem; }
+
+    /* Contact and footer */
+    .contact-panel {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      padding: 34px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+    }
+    .contact-panel h2 { margin: 0 0 8px; font-size: clamp(1.8rem, 3.6vw, 2.7rem); letter-spacing: -.055em; }
+    .contact-panel p { margin: 0; color: var(--muted); font-size: .9rem; }
+    .contact-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .email-text { width: 100%; color: var(--subtle); font-size: .76rem; overflow-wrap: anywhere; text-align: right; }
+    .socials { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+    .socials a {
+      display: inline-flex;
+      min-height: 34px;
+      align-items: center;
+      padding: 0 11px;
+      color: var(--muted);
+      background: #1d2622;
+      border: 1px solid var(--line);
+      clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 7px 100%, 0 calc(100% - 7px));
+      font-size: .69rem;
+      font-weight: 750;
+      letter-spacing: .045em;
+      text-transform: uppercase;
+      transition: color .16s ease, background .16s ease, border-color .16s ease, transform .16s ease;
+    }
+    .socials a:hover {
+      color: #e6ece8;
+      background: #26332d;
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+    footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 25px; padding-bottom: 30px; color: var(--subtle); font-size: .76rem; }
+    .toast {
+      position: fixed;
+      z-index: 200;
+      left: 50%;
+      bottom: 22px;
+      padding: 10px 15px;
+      color: var(--accent-dark);
+      background: var(--accent);
+      border: 1px solid var(--accent);
+      opacity: 0;
+      transform: translate(-50%, 10px);
+      pointer-events: none;
+      transition: opacity .18s ease, transform .18s ease;
+      font-size: .8rem;
+      font-weight: 700;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (max-width: 780px) {
+      .wrap { width: min(var(--max), calc(100% - 36px)); }
+      .nav { min-height: 68px; }
+      .nav-links { gap: 16px; }
+      .nav-cta { display: none; }
+      .hero { padding-top: 72px; padding-bottom: 68px; }
+      .hero-layout { grid-template-columns: 1fr; gap: 24px; }
+      .hero-art { width: min(100%, 470px); margin: 0 auto; aspect-ratio: 1.35 / 1; }
+      .project-grid, .about-grid, .experience-grid { grid-template-columns: 1fr; }
+      .experience-card, .experience-card-inner, .experience-face { min-height: 370px; }
+      .about-grid { gap: 38px; }
+      .about-focus { grid-template-columns: 1fr; }
+      .contact-panel { align-items: flex-start; flex-direction: column; padding: 25px; }
+      .email-text { text-align: left; }
+    }
+    @media (max-width: 480px) {
+      .wrap { width: calc(100% - 30px); }
+      .nav-links { gap: 5px; width: 100%; justify-content: space-between; }
+      .nav-links a { min-height: 36px; padding: 0 9px; font-size: .64rem; }
+      .hero h1 { font-size: clamp(2.75rem, 13vw, 4rem); margin-bottom: 9px; }
+      .hero-role { font-size: .9rem; line-height: 1.45; margin-bottom: 17px; }
+      .hero-art { width: 100%; aspect-ratio: 1.2 / 1; }
+      .hero-facts { flex-direction: column; gap: 9px; }
+      .section { padding: 64px 0; }
+      .project-info { padding: 19px; }
+      .project-title-row { align-items: flex-start; }
+      .experience-card, .experience-card-inner, .experience-face { min-height: 390px; }
+      .experience-face { padding: 20px; }
+      footer { align-items: flex-start; flex-direction: column; }
+    }
+
+    /* ===== Game-style buttons and cards, in the site's own green palette =====
+       Colours and the display font live in these variables so the look can be retuned in one place. */
+    :root {
+      --fn-accent: #4db08f;
+      --fn-accent-bright: #6cc7a8;
+      --fn-accent-deep: #3a8a70;
+      --fn-accent-edge: #8fd9bd;
+      --fn-ink: #0c1f17;
+      --fn-white: #e6ece8;
+      --fn-plate-top: #1d2622;
+      --fn-plate-bottom: #171e1a;
+      --fn-plate-edge: rgba(77, 176, 143,.72);
+      --fn-quiet-edge: rgba(226, 236, 230,.18);
+      --fn-hover-top: #26332d;
+      --fn-hover-bottom: #26332d;
+      --fn-shadow: #060a08;
+      --fn-shadow-accent: #2f6b56;
+      --fn-card-shadow: #1b3a2f;
+      --fn-display: "Burbank Big Condensed", "Lilita One", "Arial Black", Impact, sans-serif;
+    }
+    .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+    /* Titles and the name: same display font as the buttons, all caps */
+    .hero h1, .section-heading, .contact-panel h2, .project-title-row h3, .experience-front h3, .skill-group h3 {
+      font-family: var(--fn-display);
+      font-style: italic;
+      font-weight: 400;
+      text-transform: uppercase;
+    }
+    .hero h1 { letter-spacing: .02em; line-height: 1.02; }
+    .section-heading { font-size: clamp(2.1rem, 4vw, 3rem); letter-spacing: .01em; }
+    .contact-panel h2 { font-size: clamp(2rem, 4vw, 3rem); letter-spacing: .01em; }
+    .skill-group h3 { font-size: 1.1rem; letter-spacing: .02em; color: var(--text); }
+
+    /* Buttons: italic lettering on a slanted plate with a hard drop shadow */
+    .btn, .nav-cta, .filter, .nav-links a, .socials a {
+      position: relative;
+      isolation: isolate;
+      border: 0;
+      border-radius: 0;
+      background: none;
+      clip-path: none;
+      box-shadow: none;
+      font-family: var(--fn-display);
+      font-style: italic;
+      font-weight: 400;
+      text-transform: uppercase;
+    }
+    .btn, .nav-cta { color: #e6ece8; }
+    .filter, .nav-links a, .socials a { color: var(--muted); }
+    .btn { min-height: 50px; padding: 0 28px; font-size: 1.02rem; letter-spacing: .04em; }
+    .nav-cta { min-height: 42px; padding: 0 22px; font-size: .95rem; letter-spacing: .04em; }
+    .filter { min-height: 38px; padding: 0 18px; font-size: .88rem; letter-spacing: .04em; }
+    .nav-links a { min-height: 40px; padding: 0 16px; font-size: .9rem; letter-spacing: .04em; }
+    .socials a { min-height: 40px; padding: 0 20px; font-size: .9rem; letter-spacing: .04em; }
+    .filters { gap: 12px; }
+    .hero-actions { gap: 16px; }
+    .socials { gap: 14px; margin-top: 22px; }
+
+    .btn::before, .nav-cta::before, .filter::before, .nav-links a::before, .socials a::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      transform: skewX(-10deg);
+      border: 2px solid var(--fn-plate-edge);
+      background: var(--fn-plate-top);
+      box-shadow: 4px 4px 0 var(--fn-shadow);
+      clip-path: none;
+      transition: transform .12s ease, box-shadow .12s ease, filter .12s ease, background .12s ease, border-color .12s ease;
+    }
+    .filter::before, .nav-links a::before, .socials a::before { border-color: var(--fn-quiet-edge); box-shadow: 3px 3px 0 var(--fn-shadow); }
+    .btn-primary::before { background: #4db08f; border-color: var(--fn-accent-edge); box-shadow: 4px 4px 0 var(--fn-shadow-accent); }
+
+    /* States: the element itself never changes, only its plate moves */
+    body .btn:hover, body .nav-cta:hover, body .filter:hover, body .nav-links a:hover, body .socials a:hover,
+    body .btn:active, body .nav-cta:active, body .filter:active, body .socials a:active {
+      background: none;
+      border: 0;
+      box-shadow: none;
+      transform: none;
+      color: #e6ece8;
+    }
+    body .btn:hover::before, body .nav-cta:hover::before, body .filter:hover::before, body .nav-links a:hover::before, body .socials a:hover::before {
+      background: var(--fn-hover-top);
+      border-color: #6cc7a8;
+      transform: skewX(-10deg) translate(-2px, -2px);
+      box-shadow: 6px 6px 0 var(--fn-shadow);
+    }
+    body .btn:active::before, body .nav-cta:active::before, body .filter:active::before, body .socials a:active::before {
+      transform: skewX(-10deg) translate(3px, 3px);
+      box-shadow: 1px 1px 0 var(--fn-shadow);
+    }
+    body .btn-primary, body .btn-primary:hover, body .btn-primary:active,
+    body .filter.active, body .filter.active:hover, body .nav-links a.active { color: var(--fn-ink); }
+    body .btn-primary:hover::before {
+      background: #6cc7a8;
+      border-color: #8fd9bd;
+      box-shadow: 6px 6px 0 var(--fn-shadow-accent);
+    }
+    body .filter.active::before, body .filter.active:hover::before, body .nav-links a.active::before {
+      background: #4db08f;
+      border-color: var(--fn-accent-edge);
+      box-shadow: 3px 3px 0 var(--fn-shadow-accent);
+    }
+
+    /* Cards: framed, hard shadow, whole project card is the link */
+    .project-grid { gap: 28px; }
+    .project-card, .contact-panel {
+      border: 2px solid rgba(77, 176, 143,.5);
+      background: #1d2622;
+      box-shadow: 7px 7px 0 var(--fn-card-shadow);
+    }
+    .project-card {
+      position: relative;
+      overflow: hidden;
+      transition: transform .14s ease, box-shadow .14s ease, border-color .14s ease;
+    }
+    .project-card:hover { transform: none; border-color: rgba(77, 176, 143,.5); }
+    .project-card.is-link { cursor: pointer; }
+    .project-card.is-link:hover, .project-card.is-link:focus-within {
+      transform: translate(-3px, -3px);
+      border-color: var(--fn-accent-bright);
+      box-shadow: 10px 10px 0 var(--fn-card-shadow);
+    }
+    .project-card.is-link:active { transform: translate(3px, 3px); box-shadow: 3px 3px 0 var(--fn-card-shadow); }
+    .card-link { color: inherit; }
+    .card-link::after { content: ""; position: absolute; inset: 0; z-index: 2; }
+    .card-link:focus-visible { outline: none; filter: none; }
+    .card-link:focus-visible::after { outline: 3px solid #8fd9bd; outline-offset: -8px; }
+    .project-thumb {
+      border-bottom: 2px solid rgba(77, 176, 143,.5);
+      background: #1b2420;
+    }
+    .project-title-row h3 { color: var(--text); font-size: 1.65rem; line-height: 1.1; letter-spacing: .02em; text-shadow: 2px 2px 0 var(--fn-shadow); }
+    .project-state {
+      padding: 4px 16px;
+      color: var(--fn-ink);
+      background: var(--fn-accent);
+      font-family: var(--fn-display);
+      font-style: italic;
+      font-size: .82rem;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+    }
+    .project-card .tag {
+      padding: 5px 15px;
+      color: #b3c0b8;
+      background: #1d2622;
+      border: 0;
+      clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+    }
+    .project-note { color: var(--accent); font-family: var(--fn-display); font-style: italic; font-size: .95rem; letter-spacing: .04em; text-transform: uppercase; }
+
+    /* Experience cards: same frame, still flip to show the certificate */
+    .experience-face { --face-line: rgba(77, 176, 143,.5); box-shadow: inset 0 0 0 2px var(--face-line); }
+    .experience-back { --face-line: rgba(77, 176, 143,.9); }
+    .experience-face::after {
+      background:
+        linear-gradient(to bottom left, var(--notch) 0 calc(50% - 1px), var(--face-line) calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)) top right / 20px 20px no-repeat,
+        linear-gradient(to top right, var(--notch) 0 calc(50% - 1px), var(--face-line) calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)) bottom left / 20px 20px no-repeat;
+    }
+    .experience-front h3 { font-size: 1.6rem; line-height: 1.1; letter-spacing: .02em; text-shadow: 2px 2px 0 var(--fn-shadow); }
+    .certificate-hint, .certificate-back-heading { font-family: var(--fn-display); font-style: italic; font-weight: 400; font-size: .92rem; letter-spacing: .04em; }
+    @media (max-width: 480px) {
+      .nav-links a { min-height: 36px; padding: 0 10px; font-size: .78rem; }
+      .btn { padding: 0 22px; }
+      .socials a { padding: 0 16px; }
+    }
+    /* ===== Page background: fine grain, alternating flat bands and margin rails =====
+       No objects and no gradients. The grain is one small static tile, so it costs nothing while scrolling. */
+    body { position: relative; }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: .09;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .75 0 0 0 0 .92 0 0 0 0 .84 0 0 0 1.1 -.35'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 220px 220px;
+    }
+    body::after {
+      content: "";
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      z-index: -1;
+      width: calc(100% - 32px);
+      transform: translateX(-50%);
+      pointer-events: none;
+      border-inline: 1px solid rgba(77, 176, 143, .14);
+    }
+    #about, #contact { background: rgba(77, 176, 143, .045); }
+    @media (max-width: 1240px) { body::after { display: none; } }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+
+
+    /* ===== Final layout tuning =====
+       A centered content frame leaves deliberate breathing room at wide viewports. */
+    .wrap {
+      width: min(var(--max), calc(120% ));
+      margin-inline: auto;
+    }
+
+    /* Keep project previews and cards compact without changing the two-column layout. */
+    .project-grid {
+      width: min(100%, 2000px);
+      margin-inline: auto;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 25px;
+    }
+    .project-info { padding: 18px 19px 20px; }
+    .project-title-row h3 { font-size: 1.48rem; }
+    .project-info p { font-size: .84rem; line-height: 1.68; }
+    .project-grid .tags { gap: 6px; margin-bottom: 15px; }
+    .project-grid .tag { padding: 4px 12px; font-size: .66rem; }
+
+    /* Let the certificate fill the complete reverse face of its flip card. */
+    .experience-back { padding: 0; }
+    .certificate-media {
+      position: absolute;
+      inset: 0;
+      display: block;
+      min-height: 0;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      border: 0;
+      background: #111613;
+    }
+    .certificate-image {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    object-position: center;
+    background: #111613;
+}
+    .certificate-fallback {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-content: center;
+      max-width: none;
+      margin: 0;
+      padding: 24px;
+      background: #111613;
+    }
+    .certificate-fallback[hidden] { display: none !important; }
+    .certificate-back-heading,
+    .certificate-back-foot {
+      position: absolute;
+      z-index: 2;
+      left: 16px;
+      right: 16px;
+      padding: 7px 11px;
+      background: rgba(17, 22, 19, .82);
+      border: 1px solid rgba(77, 176, 143, .6);
+      text-shadow: 1px 1px 0 #060a08;
+    }
+    .certificate-back-heading { top: 14px; }
+    .certificate-back-foot { bottom: 12px; margin: 0; text-align: center; }
+
+    @media (max-width: 900px) {
+      .wrap { width: min(var(--max), calc(100% - 72px)); }
+      .project-grid { width: min(100%, 760px); }
+    }
+    @media (max-width: 780px) {
+      .wrap { width: min(var(--max), calc(100% - 36px)); }
+      .project-grid { width: 100%; grid-template-columns: 1fr; gap: 20px; }
+      .project-info { padding: 19px; }
+    }
+    @media (max-width: 480px) {
+      .wrap { width: calc(100% - 30px); }
+    }
+
+    /* Certificate popup overlay */
+body.certificate-viewer-open {
+    overflow: hidden;
+}
+
+.certificate-viewer {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(5, 10, 7, 0.78);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity .2s ease, visibility .2s ease;
+}
+
+.certificate-viewer.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+/* The actual popup card */
+.certificate-viewer-content {
+    position: relative;
+    width: min(720px, calc(100vw - 40px));
+    max-height: 85vh;
+    padding: 55px 18px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #1d2622;
+    border: 2px solid #4db08f;
+    box-shadow: 8px 8px 0 #1b3a2f,
+                0 20px 60px rgba(0,0,0,.5);
+}
+
+/* Keep the entire certificate visible */
+.certificate-viewer-image {
+    display: block;
+    max-width: 100%;
+    max-height: 68vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    background: #111613;
+}
+
+/* Close button */
+.certificate-viewer-close {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    color: white;
+    background: #1d2622;
+    border: 2px solid #4db08f;
+    cursor: pointer;
+    font-size: 26px;
+    z-index: 5;
+}
+
+.certificate-viewer-close:hover {
+    background: #2dc298;
+    color: #111613;
+}
+
+@media (max-width: 600px) {
+    .certificate-viewer-content {
+        width: calc(100vw - 32px);
+        max-height: 80vh;
+        padding: 52px 10px 10px;
+    }
+
+    .certificate-viewer-image {
+        max-height: 65vh;
+    }
+}
+/* Fortnite-inspired skill badges */
+.skill {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 14px;
+
+    color: #b3c0b8;
+    background: transparent;
+    border: none !important;
+    border-radius: 0;
+
+    font-family: var(--fn-display);
+    font-style: italic;
+    font-size: .88rem;
+    letter-spacing: .035em;
+    text-transform: uppercase;
+}
+
+/* Angled background plate */
+.skill::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    transform: skewX(-10deg);
+
+    background: linear-gradient(
+        180deg,
+        #26332d,
+        #1d2622
+    );
+
+    border: 1px solid rgba(77, 176, 143, .55);
+    box-shadow: 3px 3px 0 #060a08;
+
+    transition: .16s ease;
+}
+
+/* Hover effect */
+.skill:hover {
+    color: #e6ece8;
+}
+
+.skill:hover::before {
+    background: #263b32;
+    border-color: #6cc7a8;
+    transform: skewX(-10deg) translate(-2px, -2px);
+    box-shadow: 5px 5px 0 #060a08;
+}
+/* Hide the email address beside the copy button */
+.email-text {
+    display: none !important;
+}
+  </style>
+</head>
+<body>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <header class="header">
+    <div class="wrap nav">
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="nav-cta" href="#contact">Contact <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="wrap hero">
+      <div class="hero-layout">
+        <div class="hero-copy">
+          <h1>Rhishabh</h1>
+          <p class="hero-role">Computer Science & Engineering Student</p>
+          <p class="hero-intro">I am a Computer Science and Engineering student at Methodist College of Engineering and Technology, Hyderabad. My work and interests include software development, cybersecurity, Unity game development, and 3D modeling in Blender.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#work">View projects</a>
+            <a class="btn btn-secondary" href="#contact">Contact me <span class="arrow" aria-hidden="true">↗</span></a>
+          </div>
+          <div class="hero-facts">
+            <span><i class="fact-dot" aria-hidden="true"></i> Hyderabad, India</span>
+            <span><strong>B.E. CSE</strong> · Expected July 2027</span>
+            <span>Open to internships and collaboration</span>
+          </div>
+        </div>
+        <div class="hero-art" id="heroArt" aria-hidden="true">
+          <canvas class="hero-canvas" id="heroCanvas"></canvas>
+          <span class="hero-hint">Drag to rotate in any direction. Double-click to reset.</span>
+          <!-- Static SVG artwork: shown only if WebGL or Three.js is unavailable -->
+          <svg class="hero-fallback" viewBox="0 0 560 470" role="presentation">
+            <ellipse cx="280" cy="372" rx="190" ry="52" fill="none" stroke="#4db08f" stroke-opacity=".35" stroke-width="2"/>
+            <ellipse cx="280" cy="372" rx="130" ry="34" fill="none" stroke="#4db08f" stroke-opacity=".25" stroke-width="2"/>
+            <path d="M280 70L360 150L280 168L200 150Z" fill="#6cc7a8"/>
+            <path d="M200 150L280 168V350L200 300Z" fill="#3a8a70"/>
+            <path d="M360 150L280 168V350L360 300Z" fill="#2f6b56"/>
+            <path d="M280 350L200 300L280 330L360 300Z" fill="#1b3a2f"/>
+            <path d="M200 150L280 168L360 150M280 168V350" fill="none" stroke="#e6ece8" stroke-opacity=".5" stroke-width="2"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="work">
+      <div class="wrap">
+        <h2 class="section-heading">Projects and Works</h2>
+        <div class="filters" role="group" aria-label="Filter projects">
+          <button class="filter active" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter" type="button" data-filter="software" aria-pressed="false">Software</button>
+          <button class="filter" type="button" data-filter="games" aria-pressed="false">Games</button>
+          <button class="filter" type="button" data-filter="3d" aria-pressed="false">3D</button>
+        </div>
+
+        <div class="project-grid" id="projectGrid">
+          <article class="project-card is-link" data-category="software">
+            <!-- Add your own preview image inside this blank 16:9 area. -->
+            <div class="project-thumb">
+            <img src="images/vigilantlink.png" alt="VigilantLink phishing detection project"></div>
+            <div class="project-info">
+              <div class="project-title-row"><h3><a class="card-link" href="https://github.com/Rhishabh01/VigilantLink" target="_blank" rel="noopener noreferrer">VigilantLink<span class="sr-only"> (opens the GitHub repository in a new tab)</span></a></h3><span class="project-state">Reworking</span></div>
+              <p>A browser extension designed to help identify suspicious links while browsing. It provides hover-based link previews and layered URL analysis with a privacy-conscious detection workflow.</p>
+              <div class="tags"><span class="tag">JavaScript</span><span class="tag">Manifest V3</span><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">Redis</span></div>
+            </div>
+          </article>
+
+          <article class="project-card is-link" data-category="games">
+            <div class="project-thumb project-thumb-image drone-rush-preview" aria-label="Drone Rush game preview">
+              <img src="images/drone-rush.png" alt="Drone Rush gameplay artwork showing the drone, laser hazards, and landing pad" loading="lazy">
+            </div>
+            <div class="project-info">
+              <div class="project-title-row"><h3><a class="card-link" href="https://xplorerdev.itch.io/drone-rush" target="_blank" rel="noopener noreferrer">Drone Rush<span class="sr-only"> (opens the game on itch.io in a new tab)</span></a></h3><span class="project-state">Published</span></div>
+              <p>A top-down drone game built around timed landings and obstacle navigation. Players guide the drone through hazards and reach the landing pad before the countdown ends.</p>
+              <div class="tags"><span class="tag">Unity</span><span class="tag">C#</span><span class="tag">Game Design</span><span class="tag">Pixel Art</span></div>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="software">
+            <!-- Add your own app screenshot inside this blank 16:9 area. -->
+            <div class="project-thumb" aria-label="ThreatMesh project image placeholder"></div>
+            <div class="project-info">
+              <div class="project-title-row"><h3>ThreatMesh</h3><span class="project-state">Work in progress</span></div>
+              <p>An Android security analysis project focused on APK files and QR-code destinations. The planned workflow combines static and dynamic inspection, rule-based risk scoring, and locally generated explanations.</p>
+              <div class="tags"><span class="tag">Kotlin</span><span class="tag">Jetpack Compose</span><span class="tag">Room</span><span class="tag">Security Analysis</span></div>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="3d">
+            <div class="project-thumb project-thumb-image reference-preview" aria-label="External low-poly character reference">
+              <img src="https://mir-s3-cdn-cf.behance.net/project_modules/max_1200/a3e391149005521.62dfd9592105b.png" alt="Low-poly stylized character model shown in wireframe on a display platform; external visual reference" loading="lazy">
+            </div>
+            <div class="project-info">
+              <div class="project-title-row"><h3>Stylized Character</h3><span class="project-state">Ongoing</span></div>
+              <p>A low-poly character modeled in Blender, with separate clothing elements, material-based details, and rigging and deformation work. The focus is on preparing the character for animation.</p>
+              <div class="tags"><span class="tag">Blender</span><span class="tag">3D Modeling</span><span class="tag">Materials</span><span class="tag">Rigging</span></div>
+              <span class="project-note">Work in progress · External reference image, not my render · <a href="https://www.behance.net/gallery/149005521/Low-Poly-Character-Design" target="_blank" rel="noopener noreferrer">Image source</a></span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="wrap about-grid">
+        <div>
+          <h2 class="section-heading">About</h2>
+          <div class="about-copy">
+            <p class="about-lead">I’m a Computer Science and Engineering student at Methodist College of Engineering and Technology in Hyderabad, graduating in July 2027. I enjoy taking ideas from an initial concept through implementation, testing, and refinement.</p>
+            <p>My work spans browser-based security tools, Android threat analysis, Unity game development, and 3D character creation in Blender. I’m especially interested in projects where thoughtful engineering meets a clear and practical user experience.</p>
+            <p>I also explore digital forensics, including how image and video authenticity systems perform under changes such as compression, noise, and resizing. I value hands-on experimentation, maintainable implementation, and steady iteration.</p>
+            
+          </div>
+        </div>
+        <div class="skill-groups">
+          <div class="skill-group">
+            <h3>Programming & Web</h3>
+            <div class="skill-list"><span class="skill">Python</span><span class="skill">C#</span><span class="skill">JavaScript</span><span class="skill">HTML</span><span class="skill">CSS</span><span class="skill">FastAPI</span><span class="skill">DBMS</span></div>
+          </div>
+          <div class="skill-group">
+            <h3>Game Development & 3D</h3>
+            <div class="skill-list"><span class="skill">Unity</span><span class="skill">Blender</span><span class="skill">3D Modeling</span><span class="skill">Rigging</span><span class="skill">Game UI / UX</span></div>
+          </div>
+          <div class="skill-group">
+            <h3>Tools & Platforms</h3>
+            <div class="skill-list"><span class="skill">Git</span><span class="skill">GitHub</span><span class="skill">VS Code</span><span class="skill">Firebase</span><span class="skill">Android Studio</span><span class="skill">Redis</span><span class="skill">OpenCV</span></div>
+          </div>
+          <div class="skill-group">
+            <h3>Areas of Interest</h3>
+            <div class="skill-list"><span class="skill">Cybersecurity</span><span class="skill">Phishing Detection</span><span class="skill">Digital Forensics</span><span class="skill">Interactive Experiences</span><span class="skill">3D Character Art</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="experience">
+      <div class="wrap">
+        <h2 class="section-heading">Experience & Recognition</h2>
+        <div class="experience-grid">
+          <article class="experience-card" tabindex="0" role="group" aria-label="Game Developer Intern at Arteon Interactive. Hover or tap to view certificate.">
+            <div class="experience-card-inner">
+              <div class="experience-face experience-front">
+                <h3>Game Developer Intern</h3>
+                <div class="experience-org">Arteon Interactive Private Limited · Remote</div>
+                <p>Worked on Unity projects including Dice Roll and Fruit Sort, contributing to UI screens, settings, particle effects, gameplay abilities, UI/UX improvements, and bug fixes.</p>
+                <div class="experience-date">16 August 2026 – 16 November 2026</div>
+                <div class="certificate-hint">Hover or tap to view certificate <span aria-hidden="true">↻</span></div>
+              </div>
+              <div class="experience-face experience-back">
+                <div class="certificate-back-heading"><span>Internship certificate</span><span aria-hidden="true">↻</span></div>
+                <div class="certificate-media">
+                  <img class="certificate-image" decoding="async" fetchpriority="low" src="images/arteon-internship-certificate.jpg" alt="Arteon Interactive internship certificate">
+                  <p class="certificate-fallback" hidden>Place your certificate image here:<br><code>images/arteon-internship-certificate.jpg</code></p>
+                </div>
+                <p class="certificate-back-foot">Move the pointer away to return to details</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="experience-card" tabindex="0" role="group" aria-label="First Place, Agentic AI, Hacknovate 2025. Hover or tap to view certificate.">
+            <div class="experience-card-inner">
+              <div class="experience-face experience-front">
+                <h3>First Place — Agentic AI</h3>
+                <div class="experience-org">Hacknovate 2025 · Methodist College of Engineering and Technology</div>
+                <p>Received first place in the Agentic AI category at a 24-hour offline college hackathon, working with a team to develop a project during the event.</p>
+                <div class="experience-date">2025 · 24-hour offline hackathon</div>
+                <div class="certificate-hint">Hover or tap to view certificate <span aria-hidden="true">↻</span></div>
+              </div>
+              <div class="experience-face experience-back">
+                <div class="certificate-back-heading"><span>Recognition certificate</span><span aria-hidden="true">↻</span></div>
+                <div class="certificate-media">
+                  <img class="certificate-image" decoding="async" fetchpriority="low" src="images/hacknovate-2025-certificate.jpg" alt="Hacknovate 2025 first-place certificate">
+                  <p class="certificate-fallback" hidden>Place your certificate image here:<br><code>images/hacknovate-2025-certificate.jpg</code></p>
+                </div>
+                <p class="certificate-back-foot">Move the pointer away to return to details</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <div class="certificate-viewer"
+     id="certificateViewer"
+     role="dialog"
+     aria-modal="true"
+     aria-label="Certificate preview"
+     aria-hidden="true">
+
+    <div class="certificate-viewer-content">
+
+        <button
+            class="certificate-viewer-close"
+            id="certificateViewerClose"
+            aria-label="Close certificate"
+            type="button">
+            &times;
+        </button>
+
+        <img
+            class="certificate-viewer-image"
+            id="certificateViewerImage"
+            alt="Certificate preview">
+
+    </div>
+</div>
+    <section class="section" id="contact">
+      <div class="wrap">
+        <div class="contact-panel">
+          <div>
+            <h2>Contact</h2>
+            <p>Available for internship opportunities, collaborations, and project discussions.</p>
+            <div class="socials">
+              <a href="https://github.com/Rhishabh01" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              <a href="https://www.linkedin.com/in/p-r-rhishabh8900/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+              <a href="https://xplorerdev.itch.io/drone-rush" target="_blank" rel="noopener noreferrer">itch.io ↗</a>
+            </div>
+          </div>
+          <div class="contact-actions">
+            <a class="btn btn-primary" id="emailLink" href="mailto:your.email@example.com">Send email ↗</a>
+            <button class="btn btn-secondary" id="copyEmail" type="button">Copy email</button>
+            <span class="email-text" id="emailDisplay">rhishabh89@gmail.com</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>© <span id="year"></span> P.R Rhishabh</span>
+    <span>Hyderabad, India</span>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Email address copied</div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script>
+    const viewer = document.getElementById("certificateViewer");
+const viewerImage = document.getElementById("certificateViewerImage");
+const closeButton = document.getElementById("certificateViewerClose");
+
+let previousFocus = null;
+
+// Open certificate popup
+function openCertificate(image) {
+    if (!image || image.hidden || !image.naturalWidth) return;
+
+    previousFocus = document.activeElement;
+
+    viewerImage.src = image.currentSrc || image.src;
+    viewerImage.alt = image.alt || "Certificate";
+
+    viewer.classList.add("is-open");
+    viewer.setAttribute("aria-hidden", "false");
+
+    document.body.classList.add("certificate-viewer-open");
+
+    closeButton.focus();
+}
+
+// Close certificate popup
+function closeCertificate() {
+    if (!viewer.classList.contains("is-open")) return;
+
+    viewer.classList.remove("is-open");
+    viewer.setAttribute("aria-hidden", "true");
+
+    document.body.classList.remove("certificate-viewer-open");
+
+    viewerImage.removeAttribute("src");
+
+    if (previousFocus) {
+        previousFocus.focus();
+    }
+}
+
+// Open when clicking the flipped certificate
+document.querySelectorAll(".certificate-media").forEach(media => {
+
+    media.addEventListener("click", event => {
+        event.preventDefault();
+        event.stopPropagation();
+
+        const image = media.querySelector(".certificate-image");
+        openCertificate(image);
+    });
+
+    media.addEventListener("keydown", event => {
+        if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+
+            openCertificate(
+                media.querySelector(".certificate-image")
+            );
+        }
+    });
+});
+
+// Close button
+closeButton.addEventListener("click", closeCertificate);
+
+// Click outside the card
+viewer.addEventListener("click", event => {
+    if (event.target === viewer) {
+        closeCertificate();
+    }
+});
+
+// Escape key
+document.addEventListener("keydown", event => {
+    if (
+        event.key === "Escape" &&
+        viewer.classList.contains("is-open")
+    ) {
+        closeCertificate();
+    }
+});
+    // Hero 3D scene: a low-poly crystal with orbiting rings, rendered with Three.js.
+    // If WebGL or the Three.js script is unavailable, the original SVG artwork stays visible.
+    (() => {
+      const art = document.getElementById("heroArt");
+      const canvas = document.getElementById("heroCanvas");
+      const THREE = window.THREE;
+      if (!art || !canvas || !THREE) return;
+
+      let renderer;
+      try {
+        renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+      } catch (error) {
+        return;
+      }
+      renderer.setClearColor(0x000000, 0);
+
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const isAnimated = () => !reduceMotion.matches;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 60);
+      const tiltGroup = new THREE.Group();   // gentle floating motion
+      const spinGroup = new THREE.Group();   // full 3-axis orientation (auto-spin and drag)
+      scene.add(tiltGroup);
+      tiltGroup.add(spinGroup);
+
+      // ---------- Textures ----------
+      const radialTexture = (stops) => {
+        const c = document.createElement("canvas");
+        c.width = c.height = 128;
+        const g = c.getContext("2d");
+        const gradient = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+        stops.forEach(([offset, color]) => gradient.addColorStop(offset, color));
+        g.fillStyle = gradient;
+        g.fillRect(0, 0, 128, 128);
+        return new THREE.CanvasTexture(c);
+      };
+      const dotTexture = radialTexture([[0, "rgba(232,230,225,1)"], [0.55, "rgba(232,230,225,1)"], [0.62, "rgba(232,230,225,0)"], [1, "rgba(232,230,225,0)"]]);
+
+      // ---------- Lights ----------
+      scene.add(new THREE.AmbientLight(0x2c4a3e, 1.0));
+      const key = new THREE.DirectionalLight(0xeaf6f0, 1.45);
+      key.position.set(-3, 4, 5);
+      scene.add(key);
+      const fill = new THREE.PointLight(0x4db08f, 2.0, 16);
+      fill.position.set(4, -1, 4);
+      scene.add(fill);
+      const rim = new THREE.PointLight(0x8fe0c3, 1.4, 16);
+      rim.position.set(-4, 2, -3);
+      scene.add(rim);
+
+      // ---------- Crystal (hexagonal prism with pointed caps, flat shaded) ----------
+      const R = 0.95, H = 0.75, TIP = 1.75, SIDES = 6;
+      const ring = (y) => Array.from({ length: SIDES }, (_, i) => {
+        const a = (i / SIDES) * Math.PI * 2;
+        return [Math.cos(a) * R, y, Math.sin(a) * R];
+      });
+      const top = ring(H), bottom = ring(-H);
+      const apexTop = [0, TIP, 0], apexBottom = [0, -TIP, 0];
+      const tris = [];
+      for (let i = 0; i < SIDES; i++) {
+        const j = (i + 1) % SIDES;
+        tris.push(apexTop, top[j], top[i]);                // upper cap
+        tris.push(apexBottom, bottom[i], bottom[j]);       // lower cap
+        tris.push(top[i], top[j], bottom[i]);              // side quad, first half
+        tris.push(top[j], bottom[j], bottom[i]);           // side quad, second half
+      }
+      const crystalGeo = new THREE.BufferGeometry();
+      crystalGeo.setAttribute("position", new THREE.Float32BufferAttribute(tris.flat(), 3));
+      crystalGeo.computeVertexNormals();
+
+      const shellMaterial = {
+        color: 0x3fa585, emissive: 0x0f2a20, specular: 0xdff5ec, shininess: 85,
+        flatShading: true, transparent: true, depthWrite: false
+      };
+      const crystalBack = new THREE.Mesh(crystalGeo, new THREE.MeshPhongMaterial({ ...shellMaterial, color: 0x276650, opacity: 0.6, side: THREE.BackSide }));
+      const crystalFront = new THREE.Mesh(crystalGeo, new THREE.MeshPhongMaterial({ ...shellMaterial, opacity: 0.62, side: THREE.FrontSide }));
+      crystalBack.renderOrder = 1;
+      crystalFront.renderOrder = 2;
+
+      const edgePoints = [];
+      for (let i = 0; i < SIDES; i++) {
+        const j = (i + 1) % SIDES;
+        edgePoints.push(...top[i], ...top[j], ...bottom[i], ...bottom[j], ...top[i], ...bottom[i], ...apexTop, ...top[i], ...apexBottom, ...bottom[i]);
+      }
+      const edgeGeo = new THREE.BufferGeometry();
+      edgeGeo.setAttribute("position", new THREE.Float32BufferAttribute(edgePoints, 3));
+      const crystalEdges = new THREE.LineSegments(edgeGeo, new THREE.LineBasicMaterial({ color: 0xdcf2e8, transparent: true, opacity: 0.6 }));
+      crystalEdges.renderOrder = 3;
+
+      const core = new THREE.Mesh(new THREE.IcosahedronGeometry(0.4, 0), new THREE.MeshBasicMaterial({ color: 0xdcf2e8 }));
+
+      const crystal = new THREE.Group();
+      crystal.add(core, crystalBack, crystalFront, crystalEdges);
+      crystal.rotation.z = 0.1;
+      spinGroup.add(crystal);
+
+      // ---------- Wireframe cage ----------
+      const cage = new THREE.LineSegments(
+        new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(2.15, 1)),
+        new THREE.LineBasicMaterial({ color: 0x4db08f, transparent: true, opacity: 0.28 })
+      );
+      spinGroup.add(cage);
+
+      // ---------- Orbit rings with riding nodes ----------
+      const orbits = [
+        { radius: 2.75, tube: 0.05, tiltX: 1.12, tiltZ: 0.35, speed: 0.55, color: 0x4db08f, emissive: 0x153a2c },
+        { radius: 3.1, tube: 0.022, tiltX: 0.5, tiltZ: -0.65, speed: -0.38, color: 0x9edfc4, emissive: 0x1d4a38 }
+      ].map((o) => {
+        const group = new THREE.Group();
+        group.rotation.set(o.tiltX, 0, o.tiltZ);
+        group.add(new THREE.Mesh(
+          new THREE.TorusGeometry(o.radius, o.tube, 12, 128),
+          new THREE.MeshPhongMaterial({ color: o.color, emissive: o.emissive, specular: 0xeaf6f0, shininess: 100 })
+        ));
+        const pivot = new THREE.Group();
+        const node = new THREE.Mesh(new THREE.OctahedronGeometry(0.13, 0), new THREE.MeshBasicMaterial({ color: 0xeaf6f0 }));
+        node.position.set(o.radius, 0, 0);
+        pivot.add(node);
+        group.add(pivot);
+        spinGroup.add(group);
+        return { pivot, speed: o.speed };
+      });
+
+      // ---------- Platform (stays level while the crystal turns) ----------
+      const floor = new THREE.Group();
+      floor.position.y = -2.4;
+      [[2.95, 0.5], [2.1, 0.3]].forEach(([radius, opacity]) => {
+        const line = new THREE.Mesh(
+          new THREE.RingGeometry(radius - 0.012, radius + 0.012, 128),
+          new THREE.MeshBasicMaterial({ color: 0x4db08f, transparent: true, opacity, side: THREE.DoubleSide, depthWrite: false })
+        );
+        line.rotation.x = -Math.PI / 2;
+        floor.add(line);
+      });
+      const dashPoints = [];
+      for (let i = 0; i < 128; i++) {
+        const a = (i / 128) * Math.PI * 2;
+        dashPoints.push(new THREE.Vector3(Math.cos(a) * 3.65, 0, Math.sin(a) * 3.65));
+      }
+      const dashed = new THREE.LineLoop(
+        new THREE.BufferGeometry().setFromPoints(dashPoints),
+        new THREE.LineDashedMaterial({ color: 0x7fd1b2, dashSize: 0.14, gapSize: 0.22, transparent: true, opacity: 0.4 })
+      );
+      dashed.computeLineDistances();
+      floor.add(dashed);
+      scene.add(floor);
+
+      // ---------- Floating particles ----------
+      const COUNT = 110;
+      const positions = new Float32Array(COUNT * 3);
+      for (let i = 0; i < COUNT; i++) {
+        const a = Math.random() * Math.PI * 2;
+        const r = 2.7 + Math.random() * 2.3;
+        positions[i * 3] = Math.cos(a) * r;
+        positions[i * 3 + 1] = (Math.random() - 0.45) * 6;
+        positions[i * 3 + 2] = Math.sin(a) * r;
+      }
+      const particleGeo = new THREE.BufferGeometry();
+      particleGeo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+      const particles = new THREE.Points(particleGeo, new THREE.PointsMaterial({
+        map: dotTexture, color: 0x7fd1b2, size: 0.09, transparent: true, opacity: 0.55, depthWrite: false
+      }));
+      scene.add(particles);
+
+      // ---------- Sizing ----------
+      const resize = () => {
+        const w = art.clientWidth, h = art.clientHeight;
+        if (!w || !h) return;
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, w < 520 ? 1.5 : 2));
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h;
+        const distance = 11 * Math.max(1, 1.15 / camera.aspect);
+        camera.position.set(0, 1.3, distance);
+        camera.lookAt(0, -0.15, 0);
+        camera.updateProjectionMatrix();
+        draw();
+      };
+
+      // ---------- Interaction: drag to turn the crystal in any direction ----------
+      const AXIS_X = new THREE.Vector3(1, 0, 0), AXIS_Y = new THREE.Vector3(0, 1, 0);
+      const stepQuat = new THREE.Quaternion();
+      const homeQuat = new THREE.Quaternion().setFromEuler(new THREE.Euler(0.18, -0.5, 0));
+      spinGroup.quaternion.copy(homeQuat);
+      // Rotations are applied in screen space, so dragging right always turns the crystal right,
+      // dragging up always tips it up, and combined drags reach every orientation.
+      const rotateBy = (yawStep, pitchStep) => {
+        spinGroup.quaternion.premultiply(stepQuat.setFromAxisAngle(AXIS_Y, yawStep));
+        spinGroup.quaternion.premultiply(stepQuat.setFromAxisAngle(AXIS_X, pitchStep));
+      };
+      const SENSITIVITY = 0.009, AUTO_SPIN = 0.35, MAX_SPEED = 9;
+      let dragging = false, homing = false, lastX = 0, lastY = 0, lastMove = 0, velYaw = 0, velPitch = 0;
+
+      art.addEventListener("pointerdown", (event) => {
+        dragging = true;
+        homing = false;
+        velYaw = velPitch = 0;
+        lastX = event.clientX;
+        lastY = event.clientY;
+        lastMove = performance.now();
+        art.classList.add("is-dragging", "is-touched");
+        try { art.setPointerCapture(event.pointerId); } catch (error) { /* ignore */ }
+      });
+      art.addEventListener("pointermove", (event) => {
+        if (!dragging) return;
+        const now = performance.now();
+        const dYaw = (event.clientX - lastX) * SENSITIVITY;
+        const dPitch = (event.clientY - lastY) * SENSITIVITY;
+        const seconds = Math.max((now - lastMove) / 1000, 0.008);
+        rotateBy(dYaw, dPitch);
+        velYaw = Math.max(-MAX_SPEED, Math.min(MAX_SPEED, dYaw / seconds));
+        velPitch = Math.max(-MAX_SPEED, Math.min(MAX_SPEED, dPitch / seconds));
+        lastX = event.clientX;
+        lastY = event.clientY;
+        lastMove = now;
+        draw();
+      });
+      const endDrag = () => {
+        if (!dragging) return;
+        dragging = false;
+        art.classList.remove("is-dragging");
+        // Letting go after pausing should not fling the model.
+        if (!isAnimated() || performance.now() - lastMove > 90) velYaw = velPitch = 0;
+        draw();
+      };
+      art.addEventListener("pointerup", endDrag);
+      art.addEventListener("pointercancel", endDrag);
+      art.addEventListener("dblclick", () => { homing = true; draw(); });
+
+      // ---------- Render loop (runs only while visible) ----------
+      let raf = 0, last = 0, inView = true;
+      const shouldRun = () => inView && !document.hidden && isAnimated();
+
+      const update = (dt, t) => {
+        const motion = isAnimated();
+        const phase = motion ? t : 1.2;
+        if (homing) {
+          spinGroup.quaternion.slerp(homeQuat, motion ? Math.min(1, dt * 5) : 1);
+          velYaw = velPitch = 0;
+          if (spinGroup.quaternion.angleTo(homeQuat) < 0.002) homing = false;
+        } else if (!dragging) {
+          rotateBy(velYaw * dt, velPitch * dt);
+          velPitch += (0 - velPitch) * Math.min(1, dt * 2.2);
+          velYaw += ((motion ? AUTO_SPIN : 0) - velYaw) * Math.min(1, dt * 1.4);
+        }
+
+        tiltGroup.position.y = Math.sin(phase * 0.9) * 0.12;
+        cage.rotation.y = -phase * 0.12;
+        cage.rotation.x = phase * 0.07;
+        orbits.forEach((o) => { o.pivot.rotation.z = phase * o.speed; });
+        floor.rotation.y = phase * 0.08;
+        particles.rotation.y = phase * 0.03;
+
+        const pulse = 1 + Math.sin(phase * 2.2) * 0.08;
+        core.scale.setScalar(pulse);
+        core.rotation.y = phase * 0.8;
+      };
+
+      const frame = (now) => {
+        raf = 0;
+        const t = now / 1000;
+        const dt = Math.min(last ? t - last : 0.016, 0.05);
+        last = t;
+        update(dt, t);
+        renderer.render(scene, camera);
+        if (shouldRun()) raf = requestAnimationFrame(frame);
+      };
+      function draw() {
+        if (!raf && inView && !document.hidden) raf = requestAnimationFrame(frame);
+      }
+
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(([entry]) => {
+          inView = entry.isIntersecting;
+          last = 0;
+          if (inView) draw();
+        }, { threshold: 0.01 }).observe(art);
+      }
+      document.addEventListener("visibilitychange", () => { last = 0; draw(); });
+      const onMotionChange = () => { last = 0; draw(); };
+      if (reduceMotion.addEventListener) reduceMotion.addEventListener("change", onMotionChange);
+
+      if ("ResizeObserver" in window) new ResizeObserver(resize).observe(art);
+      else window.addEventListener("resize", resize);
+
+      resize();
+      art.classList.add("is-3d");
+    })();
+  </script>
+  <script>
+    // Replace this placeholder with your real email address.
+    const EMAIL = "your.email@example.com";
+    const emailLink = document.getElementById("emailLink");
+    const emailDisplay = document.getElementById("emailDisplay");
+    emailLink.href = `mailto:${EMAIL}`;
+    emailDisplay.textContent = EMAIL;
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Certificate images are optional; show a helpful file path when an image is not present.
+    document.querySelectorAll(".certificate-image").forEach((image) => {
+      const fallback = image.parentElement.querySelector(".certificate-fallback");
+      const showFallback = () => { image.hidden = true; fallback.hidden = false; };
+      image.addEventListener("error", showFallback);
+      image.addEventListener("load", () => { image.hidden = false; fallback.hidden = true; });
+      image.addEventListener("load", () => { if (image.decode) image.decode().catch(() => {}); });
+      if (image.complete && image.naturalWidth === 0) showFallback();
+      else if (image.complete && image.naturalWidth > 0) fallback.hidden = true;
+    });
+
+    // On touch devices, tap a certificate card to flip it; on desktop, hover does the work.
+    const flipCards = document.querySelectorAll(".experience-card");
+    flipCards.forEach((card) => {
+      card.addEventListener("click", () => {
+        if (window.matchMedia("(hover: none), (pointer: coarse)").matches) {
+          card.classList.toggle("is-flipped");
+        }
+      });
+      card.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          card.classList.toggle("is-flipped");
+        }
+        if (event.key === "Escape") { card.classList.remove("is-flipped"); card.blur(); }
+      });
+    });
+
+    // Project category filters.
+    const filters = document.querySelectorAll(".filter");
+    const cards = document.querySelectorAll(".project-card");
+    filters.forEach((button) => button.addEventListener("click", () => {
+      const category = button.dataset.filter;
+      filters.forEach((item) => {
+        const selected = item === button;
+        item.classList.toggle("active", selected);
+        item.setAttribute("aria-pressed", String(selected));
+      });
+      cards.forEach((card) => {
+        card.hidden = category !== "all" && card.dataset.category !== category;
+      });
+    }));
+
+    // Copy email address with visible confirmation.
+    const toast = document.getElementById("toast");
+    let toastTimer;
+    document.getElementById("copyEmail").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(EMAIL);
+        toast.textContent = "Email address copied";
+      } catch (error) {
+        toast.textContent = "Clipboard unavailable — copy the address shown";
+      }
+      toast.classList.add("show");
+      window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(() => toast.classList.remove("show"), 2200);
+    });
+
+    // Reading progress and active navigation state.
+    const progress = document.getElementById("progress");
+    const navLinks = [...document.querySelectorAll(".nav-links a")];
+    const sections = navLinks.map((link) => document.querySelector(link.getAttribute("href"))).filter(Boolean);
+    const updateScrollUI = () => {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.width = `${maxScroll > 0 ? (window.scrollY / maxScroll) * 100 : 0}%`;
+      let current = "";
+      sections.forEach((section) => {
+        if (window.scrollY >= section.offsetTop - 150) current = section.id;
+      });
+      navLinks.forEach((link) => link.classList.toggle("active", link.getAttribute("href") === `#${current}`));
+    };
+    window.addEventListener("scroll", updateScrollUI, { passive: true });
+    window.addEventListener("resize", updateScrollUI);
+    updateScrollUI();
+  </script>
+</body>
+</html>

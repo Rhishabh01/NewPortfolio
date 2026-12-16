@@ -1,0 +1,35 @@
+/* Shared additions; original component styling remains in style.css to preserve pixel-level behavior. */
+:where(button,input,textarea,select){font:inherit}
+[hidden]{display:none!important}
+
+.portfolio-contact-form{display:grid;gap:12px;max-width:620px;margin-top:24px}.portfolio-contact-form label{display:grid;gap:6px;color:var(--muted);font-size:.85rem}.portfolio-contact-form input,.portfolio-contact-form textarea{width:100%;padding:12px;background:#101612;color:var(--text);border:1px solid var(--line-strong);border-radius:0}.portfolio-contact-form [role=status]{min-height:1.5em;color:var(--accent)}#emailDisplay{display:none!important}
+
+/* Contact section: balanced information panel and dedicated message card. */
+.contact-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,.88fr);align-items:stretch;gap:clamp(26px,4vw,54px);padding:clamp(22px,4vw,44px)}
+.contact-copy{display:flex;flex-direction:column;align-items:flex-start;min-width:0;padding:8px 0}
+.contact-eyebrow,.contact-direct-label,.contact-form-heading>span:first-child{color:var(--accent);font-size:.7rem;font-weight:800;letter-spacing:.16em}
+.contact-copy h2{max-width:540px;margin:14px 0 12px!important;font-size:clamp(2.2rem,4.5vw,3.6rem)!important;line-height:1.02;letter-spacing:-.035em!important}
+.contact-copy>p{max-width:470px;font-size:.94rem!important;line-height:1.8}
+.contact-copy .socials{margin-top:25px}
+.contact-direct{width:100%;margin-top:auto;padding-top:34px}
+.contact-direct-label{display:block;margin-bottom:12px}
+.contact-actions{justify-content:flex-start;gap:12px}
+.contact-actions .email-text{display:none!important}
+.contact-form-card{min-width:0;padding:clamp(20px,3vw,30px);border:1px solid rgba(77,176,143,.55);background:linear-gradient(145deg,rgba(45,194,152,.075),rgba(12,18,14,.35) 55%),#131a16;box-shadow:5px 5px 0 rgba(27,58,47,.8)}
+.contact-form-heading{display:flex;align-items:center;justify-content:space-between;padding-bottom:15px;border-bottom:1px solid var(--line);font-size:.72rem;font-weight:800;letter-spacing:.14em}
+.contact-form-mark{color:var(--accent);font-size:1.3rem}
+.portfolio-contact-form{display:grid;gap:16px;max-width:none;margin:20px 0 0}
+.portfolio-contact-form label{display:grid;gap:8px;color:var(--text);font-size:.76rem;font-weight:700;letter-spacing:.035em}
+.portfolio-contact-form input,.portfolio-contact-form textarea{width:100%;min-width:0;padding:13px 14px;color:var(--text);background:#0d130f;border:1px solid rgba(226,236,230,.17);border-radius:0;outline:none;font-size:.86rem;line-height:1.5;transition:border-color .18s,box-shadow .18s}
+.portfolio-contact-form textarea{min-height:132px;resize:vertical}
+.portfolio-contact-form input::placeholder,.portfolio-contact-form textarea::placeholder{color:#77847c}
+.portfolio-contact-form input:focus,.portfolio-contact-form textarea:focus{border-color:var(--accent);box-shadow:0 0 0 2px rgba(45,194,152,.12)}
+.portfolio-contact-form .contact-submit{width:100%;justify-content:center;gap:10px;margin-top:2px}
+.portfolio-contact-form .contact-form-status{min-height:1.4em;margin:0;color:var(--accent);font-size:.8rem;line-height:1.5}
+.portfolio-contact-form button:disabled{opacity:.65;cursor:wait;transform:none}
+.certificate-media{cursor:zoom-in}
+.certificate-viewer{z-index:1000}
+.certificate-viewer-content{max-width:min(900px,calc(100vw - 32px));max-height:90vh}
+.certificate-viewer-image{max-height:72vh}
+@media(max-width:780px){.contact-panel{grid-template-columns:1fr;gap:28px}.contact-direct{margin-top:30px;padding-top:0}.contact-form-card{width:100%}}
+@media(max-width:480px){.contact-panel{padding:20px}.contact-actions{width:100%}.contact-actions .btn{flex:1;justify-content:center}.contact-form-card{padding:18px}}
