@@ -57,7 +57,7 @@ export async function loadCertificates(){
   if(!data?.length)return;
   for(const c of data){
    const existing=[...grid.querySelectorAll('.experience-card')].find(card=>card.querySelector('.experience-front h3')?.textContent.trim()===c.title.trim());
-   if(existing){const image=existing.querySelector('.certificate-image');if(image&&c.image_url){image.src=c.image_url;image.hidden=false;}continue;}
+   if(existing){const image=existing.querySelector('.certificate-image');if(image&&c.image_url){image.src=c.image_url;image.hidden=false;}grid.append(existing);continue;}
    const card=document.createElement('article');
    card.className='experience-card';card.tabIndex=0;
    card.setAttribute('aria-label',`${c.title}. Hover or tap to view certificate.`);
