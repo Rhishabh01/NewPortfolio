@@ -1,2 +1,84 @@
-import {getSupabase} from '../supabase.js';import {signIn,requireOwner,signOut} from './auth.js';import {$,notify} from './admin-ui.js';import {loadProjects,initProjectManager} from './project-manager.js';import {loadCertificates,initCertificateManager} from './certificate-manager.js';import {loadVisits,initVisitManager} from './visit-manager.js';import {loadMessages,initMessageManager} from './message-manager.js';
-function showLogin(){$('#adminLoading').classList.add('admin-hidden');$('#loginView').classList.remove('admin-hidden');}function showDashboard(user){$('#adminLoading').classList.add('admin-hidden');$('#loginView').classList.add('admin-hidden');$('#dashboardView').classList.remove('admin-hidden');}function activate(name){document.querySelectorAll('.admin-section').forEach(x=>x.classList.toggle('active',x.id===`section-${name}`));document.querySelectorAll('[data-section]').forEach(x=>x.setAttribute('aria-current',String(x.dataset.section===name)));$('#sectionTitle').textContent=name[0].toUpperCase()+name.slice(1);}document.querySelectorAll('[data-section]').forEach(b=>b.addEventListener('click',()=>activate(b.dataset.section)));document.querySelectorAll('[data-cancel]').forEach(b=>b.addEventListener('click',()=>$('#'+b.dataset.cancel).classList.add('admin-hidden')));$('#loginForm').addEventListener('submit',async e=>{e.preventDefault();const f=e.currentTarget;try{const user=await signIn(f.email.value,f.password.value);showDashboard(user);await refresh();}catch(err){$('#loginStatus').textContent=err.message;}});$('#viewSite').onclick=()=>{location.href='index.html';};$('#logoutButton').onclick=async()=>{await signOut();location.reload();};async function refresh(){try{await Promise.all([loadProjects(),loadCertificates(),loadMessages(),loadVisits()]);notify('Dashboard data loaded.');}catch(e){notify(e.message);}}initProjectManager();initCertificateManager();initMessageManager();initVisitManager();document.querySelectorAll('[data-jump]').forEach(b=>b.addEventListener('click',()=>activate(b.dataset.jump)));try{const user=await requireOwner();if(user){showDashboard(user);await refresh();}else showLogin();}catch(e){showLogin();$('#loginStatus').textContent=e.message;}
+import {getSupabase} from '../supabase.js';
+import {$,escapeHTML,notify} from './admin-ui.js';
+
+const names=new Intl.DisplayNames(['en'],{type:'region'});
+const countryName=code=>{try{return code?names.of(code):'Unknown';}catch{return code;}};
+let current=[],latest=0;
+
+const daysAgo=n=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-n);return d;};
+
+// Supabase caps each response (1,000 rows by default), so read in pages.
+async function fetchSince(db,since){
+  const rows=[];
+  for(;;){
+    const {data,error,count}=await db.from('page_visits').select('country,ip_hash,visited_at',{count:'exact'})
+      .gte('visited_at',since.toISOString()).order('visited_at',{ascending:false}).order('id',{ascending:false})
+      .range(rows.length,rows.length+999);
+    if(error)throw error;
+    rows.push(...data);
+    if(!data.length||rows.length>=count)return rows;
+  }
+}
+
+function rank(selector,entries,total){
+  $(selector).innerHTML=entries.map(([label,n])=>`<li><span>${escapeHTML(label)}</span><b>${n}</b><i style="width:${total?n/total*100:0}%"></i></li>`).join('')||'<li>No visits in this period.</li>';
+}
+
+function render(rows,days,allTime){
+  const start=daysAgo(days-1);
+  current=rows.filter(v=>new Date(v.visited_at)>=start);
+  const previous=rows.length-current.length;
+  const unique=new Set(current.map(v=>v.ip_hash)).size;
+  $('#countVisits').textContent=allTime;
+  $('#statVisits').textContent=current.length;
+  $('#statChange').textContent=previous?`${current.length>=previous?'+':''}${Math.round((current.length-previous)/previous*100)}% vs previous ${days} days`:'No earlier visits to compare';
+  $('#statUnique').textContent=unique;
+  $('#statRepeat').textContent=unique?`${(current.length/unique).toFixed(1)} visits each`:'';
+  $('#statToday').textContent=current.filter(v=>new Date(v.visited_at)>=daysAgo(0)).length;
+
+  const perDay=new Map();
+  for(let i=days-1;i>=0;i--)perDay.set(daysAgo(i).toDateString(),0);
+  const countries=new Map(),hours=[['Night (12–6 am)',0],['Morning (6 am–12 pm)',0],['Afternoon (12–6 pm)',0],['Evening (6 pm–12 am)',0]];
+  for(const v of current){
+    const d=new Date(v.visited_at),key=d.toDateString(),country=countryName(v.country);
+    perDay.set(key,(perDay.get(key)||0)+1);
+    countries.set(country,(countries.get(country)||0)+1);
+    hours[Math.floor(d.getHours()/6)][1]++;
+  }
+  const peak=Math.max(1,...perDay.values());
+  const label=key=>new Date(key).toLocaleDateString(undefined,{day:'numeric',month:'short'});
+  $('#dayChart').innerHTML=[...perDay].map(([key,n])=>`<button type="button" title="${label(key)}: ${n}" aria-label="${label(key)}: ${n} visits" data-note="${label(key)}: ${n} visits"><i style="height:${n/peak*100}%"></i></button>`).join('');
+  $('#chartNote').textContent=`${label(daysAgo(days-1))} to today. Busiest day: ${current.length?peak:0} visits. Tap a bar for details.`;
+  rank('#countryList',[...countries].sort((a,b)=>b[1]-a[1]).slice(0,6),current.length);
+  rank('#hourList',current.length?hours:[],current.length);
+  $('#visitsTable').innerHTML=current.slice(0,20).map(v=>`<tr><td>${escapeHTML(countryName(v.country))}</td><td>${new Date(v.visited_at).toLocaleString()}</td></tr>`).join('')||'<tr><td colspan="2">No visits in this period.</td></tr>';
+}
+
+export async function loadVisits(){
+  const request=++latest,days=Number($('#visitRange').value);
+  try{
+    const db=await getSupabase();
+    const [rows,total]=await Promise.all([fetchSince(db,daysAgo(days*2-1)),db.from('page_visits').select('id',{count:'exact',head:true})]);
+    if(total.error)throw total.error;
+    if(request===latest)render(rows,days,total.count??0);
+  }catch(e){
+    $('#visitsTable').innerHTML=`<tr><td colspan="2">Could not load visits: ${escapeHTML(e.message)}</td></tr>`;
+  }
+}
+
+function exportCSV(){
+  if(!current.length){notify('No visits to export in this period.');return;}
+  const csv=['country,visited_at',...current.map(v=>`"${countryName(v.country).replace(/"/g,'""')}",${v.visited_at}`)].join('\n');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+  a.download=`visits-last-${$('#visitRange').value}-days.csv`;
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+
+export function initVisitManager(){
+  $('#visitRange').onchange=loadVisits;
+  $('#refreshStats').onclick=async()=>{await loadVisits();notify('Visit stats refreshed.');};
+  $('#exportVisits').onclick=exportCSV;
+  $('#dayChart').onclick=e=>{const bar=e.target.closest('[data-note]');if(bar)$('#chartNote').textContent=bar.dataset.note;};
+}
