@@ -3,12 +3,26 @@
 @media(max-width:900px){.admin-shell{grid-template-columns:1fr}.admin-sidebar{border-right:0;border-bottom:1px solid var(--admin-line);padding:14px}.admin-brand{margin:0 0 12px}.admin-nav{display:flex;overflow:auto}.admin-nav button{white-space:nowrap}.admin-main{padding:20px}.admin-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.admin-form{grid-template-columns:1fr}.admin-field.full{grid-column:auto}.admin-top{align-items:flex-start;flex-direction:column}.admin-grid{gap:9px}.admin-card{padding:14px}.admin-card strong{font-size:1.5rem}}
 
-/* Portfolio theme styling */
-.admin-loading{display:grid;place-items:center;min-height:100vh;margin:0;color:var(--admin-accent);font:1.6rem "Lilita One",sans-serif}
-.admin-brand,.admin-top h1,.admin-login h1,.admin-panel h2,.admin-card strong,.admin-nav button,.admin-button{font-family:"Lilita One",sans-serif;font-weight:400;letter-spacing:.02em}
-.admin-top h1,.admin-login h1{text-transform:uppercase;font-style:italic;text-shadow:0 4px 0 #0c1f17}
-.admin-nav button,.admin-button{font-size:1rem;text-transform:uppercase;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);padding:12px 22px}
-.admin-nav button[aria-current=true],.admin-button.primary{background:var(--admin-accent);color:#0c1f17}
-.admin-nav button:hover,.admin-button:hover{filter:brightness(1.15)}
-.admin-card,.admin-panel,.admin-login{border:2px solid rgba(77,176,143,.38);background:linear-gradient(160deg,#1d2622,#171e1a);box-shadow:6px 6px 0 #0c1f17}
-.admin-table th{background:#1d2622;color:var(--admin-accent)}
+/* Portfolio look: same plates, cards and backdrop as style.css */
+:root{--d:"Burbank Big Condensed","Lilita One","Arial Black",Impact,sans-serif;--edge:rgba(77,176,143,.72);--shadow:#060a08}
+.admin-body{line-height:1.65}
+.admin-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.09;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.admin-loading{display:grid;place-items:center;min-height:100vh;margin:0;color:var(--admin-accent);font:1.6rem var(--d)}
+.admin-brand,.admin-top h1,.admin-login h1,.admin-panel h2,.admin-card,.admin-table th,.admin-field{font-family:var(--d);font-weight:400;letter-spacing:.02em}
+.admin-brand{font-size:1.8rem;text-transform:uppercase}
+.admin-top h1,.admin-login h1{font-size:clamp(2.1rem,4vw,3rem);text-transform:uppercase}
+.admin-sidebar{background:rgba(17,22,19,.96)}
+.admin-nav{gap:14px}.admin-nav button,button.admin-button{position:relative;isolation:isolate;border:0;background:none;clip-path:none;min-height:46px;padding:0 22px;font:italic 1.02rem var(--d);letter-spacing:.04em;text-transform:uppercase}
+.admin-nav button::before,button.admin-button::before{content:"";position:absolute;inset:0;z-index:-1;transform:skewX(-10deg);border:2px solid var(--edge);background:#1d2622;box-shadow:4px 4px 0 var(--shadow);transition:transform .12s,box-shadow .12s,background .12s}
+.admin-nav button:hover::before,button.admin-button:hover::before{background:#26332d;transform:skewX(-10deg) translate(-2px,-2px);box-shadow:6px 6px 0 var(--shadow)}
+.admin-nav button:active::before,button.admin-button:active::before{transform:skewX(-10deg) translate(3px,3px);box-shadow:1px 1px 0 var(--shadow)}
+.admin-nav button[aria-current=true],button.admin-button.primary{background:none;color:#0c1f17}
+.admin-nav button[aria-current=true]::before,button.admin-button.primary::before{background:#4db08f;border-color:#8fd9bd;box-shadow:4px 4px 0 #2f6b56}
+button.admin-button.danger::before{border-color:#8b4b4b}
+select.admin-button{clip-path:none;border:2px solid var(--edge);font-family:var(--d)}
+.admin-card,.admin-panel,.admin-login,.admin-table-wrap{border:2px solid rgba(77,176,143,.5);background:#1d2622;box-shadow:7px 7px 0 #1b3a2f}
+.admin-card{font-size:1.15rem;text-transform:uppercase}.admin-card strong{font-size:2.8rem}
+.admin-table th{color:var(--admin-accent);font-size:1rem}
+.admin-field input:focus,.admin-field textarea:focus,.admin-field select:focus{outline:2px solid var(--admin-accent)}
+.admin-nav button:focus-visible,button.admin-button:focus-visible{outline:3px solid #e6ece8;outline-offset:3px}
+@media(max-width:900px){.admin-nav{padding:4px 6px 8px}}
