@@ -1,0 +1,6 @@
+-- Storage policies. Create buckets named project-images and certificate-images in Supabase Storage.
+insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types) values ('project-images','project-images',true,5242880,array['image/jpeg','image/png','image/webp']),('certificate-images','certificate-images',true,10485760,array['image/jpeg','image/png','image/webp']) on conflict(id) do nothing;
+create policy "public reads portfolio images" on storage.objects for select to anon,authenticated using(bucket_id in ('project-images','certificate-images'));
+create policy "owner uploads portfolio images" on storage.objects for insert to authenticated with check(bucket_id in ('project-images','certificate-images') and public.is_portfolio_owner());
+create policy "owner updates portfolio images" on storage.objects for update to authenticated using(bucket_id in ('project-images','certificate-images') and public.is_portfolio_owner()) with check(bucket_id in ('project-images','certificate-images') and public.is_portfolio_owner());
+create policy "owner deletes portfolio images" on storage.objects for delete to authenticated using(bucket_id in ('project-images','certificate-images') and public.is_portfolio_owner());

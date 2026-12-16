@@ -1,0 +1,4 @@
+import {getSupabase} from '../supabase.js';
+export async function signIn(email,password){const db=await getSupabase();const {data,error}=await db.auth.signInWithPassword({email,password});if(error)throw error;const {data:owner}=await db.from('owner_accounts').select('user_id').eq('user_id',data.user.id).maybeSingle();if(!owner){await db.auth.signOut();throw new Error('This account is not authorized as the portfolio owner.');}return data.user;}
+export async function requireOwner(){const db=await getSupabase();const {data:{session}}=await db.auth.getSession();if(!session)return null;const {data:owner,error}=await db.from('owner_accounts').select('user_id').eq('user_id',session.user.id).maybeSingle();if(error||!owner){await db.auth.signOut();return null;}return session.user;}
+export async function signOut(){const db=await getSupabase();await db.auth.signOut();}
