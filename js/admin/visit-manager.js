@@ -11,12 +11,14 @@ const daysAgo=n=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-n
 async function fetchSince(db,since){
   const rows=[];
   for(;;){
-    const {data,error,count}=await db.from('page_visits').select('country,ip_hash,visited_at',{count:'exact'})
+    // Include id because it is also used as the stable tie-breaker for pagination.
+    const {data,error,count}=await db.from('page_visits').select('id,country,ip_hash,visited_at',{count:'exact'})
       .gte('visited_at',since.toISOString()).order('visited_at',{ascending:false}).order('id',{ascending:false})
       .range(rows.length,rows.length+999);
     if(error)throw error;
-    rows.push(...data);
-    if(!data.length||rows.length>=count)return rows;
+    const page=data??[];
+    rows.push(...page);
+    if(!page.length||count!==null&&rows.length>=count)return rows;
   }
 }
 
@@ -62,7 +64,14 @@ export async function loadVisits(){
     if(total.error)throw total.error;
     if(request===latest)render(rows,days,total.count??0);
   }catch(e){
+    // Keep the overview honest when Supabase/RLS is unavailable instead of
+    // leaving only the statistic cards at their initial em dash values.
+    ['#countVisits','#statVisits','#statUnique','#statToday'].forEach(selector=>$(selector).textContent='—');
+    $('#statChange').textContent='Unable to load visit data';
+    $('#statRepeat').textContent='';
+    $('#chartNote').textContent='Visit statistics are unavailable right now.';
     $('#visitsTable').innerHTML=`<tr><td colspan="2">Could not load visits: ${escapeHTML(e.message)}</td></tr>`;
+    throw e;
   }
 }
 
@@ -77,8 +86,18 @@ function exportCSV(){
 }
 
 export function initVisitManager(){
-  $('#visitRange').onchange=loadVisits;
-  $('#refreshStats').onclick=async()=>{await loadVisits();notify('Visit stats refreshed.');};
+  $('#visitRange').onchange=async()=>{
+    try{await loadVisits();}
+    catch(e){notify(`Could not load visit stats: ${e.message}`);}
+  };
+  $('#refreshStats').onclick=async()=>{
+    try{
+      await loadVisits();
+      notify('Visit stats refreshed.');
+    }catch(e){
+      notify(`Could not refresh visit stats: ${e.message}`);
+    }
+  };
   $('#exportVisits').onclick=exportCSV;
   $('#dayChart').onclick=e=>{const bar=e.target.closest('[data-note]');if(bar)$('#chartNote').textContent=bar.dataset.note;};
 }
