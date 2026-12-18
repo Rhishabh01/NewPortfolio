@@ -1,4 +1,4 @@
-const CACHE='portfolio-admin-v2';
+const CACHE='portfolio-admin-v3';
 self.addEventListener('install',event=>{self.skipWaiting();});
 self.addEventListener('activate',event=>{event.waitUntil(self.clients.claim());});
 self.addEventListener('notificationclick',event=>{

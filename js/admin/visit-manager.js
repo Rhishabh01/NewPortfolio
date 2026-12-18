@@ -90,15 +90,15 @@ function exportCSV(){
   setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 }
 
-export function initVisitManager(){
+export function initVisitManager({onRefresh}={}){
   $('#visitRange').onchange=async()=>{
     try{await loadVisits();}
     catch(e){notify(`Could not load visit stats: ${e.message}`);}
   };
   $('#refreshStats').onclick=async()=>{
     try{
-      await loadVisits();
-      notify('Visit stats refreshed.');
+      await (onRefresh?onRefresh():loadVisits());
+      if(!onRefresh)notify('Visit stats refreshed.');
     }catch(e){
       notify(`Could not refresh visit stats: ${e.message}`);
     }

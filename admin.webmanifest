@@ -4,7 +4,9 @@
   "id": "./admin.html",
   "start_url": "./admin.html",
   "scope": "./",
+  "display_override": ["standalone"],
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#111613",
   "theme_color": "#111613",
   "icons": [

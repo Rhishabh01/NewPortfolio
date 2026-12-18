@@ -143,6 +143,10 @@
             <!-- HEADER -->
             <header class="admin-top">
 
+                <div class="mobile-app-brand" aria-label="Rhishabh portfolio admin">
+                    RHISHABH<span>.</span><small>ADMIN</small>
+                </div>
+
                 <div>
                     <h1 id="sectionTitle">Overview</h1>
                 </div>
@@ -210,7 +214,7 @@
 
 
                 <!-- STATISTICS -->
-                <div class="stat-grid">
+                <div class="stat-grid" id="mobileAnalytics">
 
                     <article class="stat">
                         Visits
@@ -615,12 +619,44 @@
 
                 </div>
 
+                <article id="messageDetail" class="mobile-message-detail admin-hidden" aria-live="polite">
+                    <div class="mobile-message-detail-top">
+                        <button id="closeMessageDetail" class="admin-button" type="button">← Back to messages</button>
+                    </div>
+                    <p id="messageDetailMeta" class="admin-muted"></p>
+                    <h2 id="messageDetailTitle"></h2>
+                    <p id="messageDetailBody"></p>
+                    <div class="admin-actions">
+                        <a id="messageDetailReply" class="admin-button primary" href="">Reply</a>
+                        <button id="messageDetailToggle" class="admin-button" type="button"></button>
+                        <button id="messageDetailDelete" class="admin-button danger" type="button">Delete</button>
+                    </div>
+                </article>
+
             </section>
 
 
             <p id="adminStatus" class="admin-notice" role="status"></p>
 
         </main>
+
+        <nav class="mobile-bottom-nav" aria-label="Mobile admin navigation">
+            <button type="button" data-section="overview" data-mobile-target="section-overview" aria-current="true">
+                <span aria-hidden="true">⌂</span><small>Dashboard</small>
+            </button>
+            <button type="button" data-section="overview" data-mobile-target="mobileAnalytics">
+                <span aria-hidden="true">◌</span><small>Analytics</small>
+            </button>
+            <button type="button" data-section="projects" data-mobile-target="section-projects">
+                <span aria-hidden="true">▦</span><small>Projects</small>
+            </button>
+            <button type="button" data-section="certificates" data-mobile-target="section-certificates">
+                <span aria-hidden="true">◇</span><small>Certificates</small>
+            </button>
+            <button type="button" data-section="messages" data-mobile-target="section-messages">
+                <span aria-hidden="true">✉</span><small>Messages</small>
+            </button>
+        </nav>
 
     </div>
 

@@ -170,7 +170,7 @@
   width: 100%;
   box-sizing: border-box;
   padding: 12px 14px;
-  font: 1rem system-ui, sans-serif;
+  font: 1rem var(--fn-display);
   color: var(--br-white);
   background: var(--br-deep);
   border: 2px solid var(--line-strong);
