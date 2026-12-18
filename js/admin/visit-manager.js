@@ -2,7 +2,11 @@ import {getSupabase} from '../supabase.js';
 import {$,escapeHTML,notify} from './admin-ui.js';
 
 const names=new Intl.DisplayNames(['en'],{type:'region'});
-const countryName=code=>{try{return code?names.of(code):'Unknown';}catch{return code;}};
+const countryName=code=>{
+  const normalized=typeof code==='string'?code.trim().toUpperCase():'';
+  if(!/^[A-Z]{2}$/.test(normalized))return 'Unknown';
+  try{return names.of(normalized)||'Unknown';}catch{return 'Unknown';}
+};
 let current=[],latest=0;
 
 const daysAgo=n=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-n);return d;};
@@ -18,7 +22,7 @@ async function fetchSince(db,since){
     if(error)throw error;
     const page=data??[];
     rows.push(...page);
-    if(!page.length||count!==null&&rows.length>=count)return rows;
+    if(!page.length||(count!==null&&count!==undefined&&rows.length>=count))return rows;
   }
 }
 
@@ -71,6 +75,7 @@ export async function loadVisits(){
     $('#statRepeat').textContent='';
     $('#chartNote').textContent='Visit statistics are unavailable right now.';
     $('#visitsTable').innerHTML=`<tr><td colspan="2">Could not load visits: ${escapeHTML(e.message)}</td></tr>`;
+    console.error('Visit analytics query failed',e instanceof Error?e.message:e);
     throw e;
   }
 }

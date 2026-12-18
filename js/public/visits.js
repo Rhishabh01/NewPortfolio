@@ -6,6 +6,7 @@ export async function logVisit(){
     if(localStorage.getItem('portfolioOwner')||sessionStorage.getItem('visitLogged'))return;
     const db=await getSupabase();
     const {error}=await db.functions.invoke('log-visit',{body:{}});
-    if(!error)sessionStorage.setItem('visitLogged','1');
-  }catch(e){console.warn('Visit not recorded',e);}
+    if(error){console.warn('Visit not recorded',error.message);return;}
+    sessionStorage.setItem('visitLogged','1');
+  }catch(e){console.warn('Visit not recorded',e instanceof Error?e.message:e);}
 }
